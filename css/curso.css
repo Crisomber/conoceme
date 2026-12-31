@@ -93,6 +93,8 @@
 .leccion > * { min-width: 0; }
 .leccion h2, .practica h2 { font-size: min(7.95vw, 1.9375rem); line-height: 1.05; }
 .leccion h2.titular--largo { font-size: min(7.1vw, 1.9375rem); } /* para palabras de más de 12 letras */
+/* Renglones de unos 80 caracteres: más largos cansan */
+.leccion p:not(.ejemplo, .sintaxis), .leccion ul:not([class]) > li, .practica > p, .ej-propio > p { max-width: 36em; }
 .leccion h2:focus { outline: none; }
 .entrada { font-size: 1.1875rem; font-weight: 600; line-height: 1.4; color: var(--texto-2); text-wrap: pretty; }
 .leccion h3 { margin-top: 18px; font-size: 1.4375rem; font-weight: 800; line-height: 1.2; text-wrap: balance; }

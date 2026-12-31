@@ -158,7 +158,14 @@ if (window.supabase) {
     const mensaje = fondo.querySelector(".cuenta-mensaje");
     let modo = "entrar";
 
+    // Mientras está abierta, el teclado no sale de la ventana; al cerrar, el foco vuelve a donde estaba
+    let volver = null;
+    let detenidos = [];
+
     function abrir() {
+      volver = document.activeElement;
+      detenidos = [...document.body.children].filter((e) => e !== fondo && !e.inert && !e.matches("script, .cuenta-aviso"));
+      detenidos.forEach((e) => { e.inert = true; });
       fondo.hidden = false;
       mensaje.textContent = "";
       mensaje.classList.remove("es-error");
@@ -167,6 +174,11 @@ if (window.supabase) {
     }
     function cerrar() {
       fondo.hidden = true;
+      detenidos.forEach((e) => { e.inert = false; });
+      detenidos = [];
+      volver?.focus({ preventScroll: true });
+      // En el teléfono el botón se quedó dentro del menú cerrado
+      if (document.activeElement !== volver) document.querySelector(".menu-boton")?.focus({ preventScroll: true });
     }
 
     tabs.forEach((tab) => {
@@ -183,7 +195,12 @@ if (window.supabase) {
 
     fondo.querySelector(".cuenta-modal-cerrar").addEventListener("click", cerrar);
     fondo.addEventListener("click", (e) => { if (e.target === fondo) cerrar(); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !fondo.hidden) cerrar(); });
+    // Escape cierra solo la ventana, no también el menú del teléfono
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape" || fondo.hidden) return;
+      e.stopPropagation();
+      cerrar();
+    }, true);
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
