@@ -31,6 +31,7 @@
   .consulta ~ .curso-imagen { height: 150px; right: calc(min(38%, 450px) + 2px); top: auto; bottom: 14px; margin: 0; }
 }
 @media (min-width: 1000px) and (max-width: 1179.98px) { .consulta { font-size: .9375rem; } .consulta ~ .curso-imagen { height: 116px; } }
+@media (min-width: 1000px) and (max-width: 1279.98px) { .curso-titulo:has(~ .consulta) p { max-width: calc(55.8vw - 148px); } } /* deja sitio al ícono */
 
 /* ---------- Trece capítulos: el menú va más apretado ---------- */
 .partes--capitulos .parte-numero { display: grid; place-items: center; min-width: 22px; }

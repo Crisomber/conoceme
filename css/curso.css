@@ -26,10 +26,14 @@
 @keyframes cae { from { opacity: 0; translate: 0 -60px; rotate: -24deg; } 30% { opacity: 1; } }
 @keyframes flota { 50% { transform: translateY(-7px) rotate(2.5deg); } }
 .curso-portada .avance { position: relative; margin-top: 18px; }
-@media (max-width: 599.98px) {
+@media (max-width: 719.98px) {
   /* Títulos de una sola palabra larga: el ícono baja junto a la descripción */
   .curso-titulo[style*="10.7"] ~ .curso-imagen, .curso-titulo[style*="8.9"] ~ .curso-imagen { top: auto; bottom: 92px; right: calc(var(--lado) - 6px); }
   .curso-titulo[style*="10.7"] p, .curso-titulo[style*="8.9"] p { padding-right: 104px; }
+}
+@media (max-width: 349.98px) {
+  .curso-titulo[style*="5."] ~ .curso-imagen { height: 62px; right: 4px; }
+  .curso-titulo[style*="5."]:has(.chica) ~ .curso-imagen { top: 80px; }
 }
 
 @media (min-width: 1000px) {
