@@ -124,6 +124,15 @@ const BaseDeDatos = (() => {
       ));
     }
 
+    // Cuando no hay tabla que enseñar, cuenta qué hizo la última sentencia
+    function sinTabla(db, sql) {
+      const ultima = sql.replace(/--.*|\/\*[\s\S]*?\*\//g, "").split(";").map((s) => s.trim()).filter(Boolean).pop() || "";
+      const cambia = /^(INSERT|UPDATE|DELETE|REPLACE)\b|^WITH\b[\s\S]*\b(INSERT|UPDATE|DELETE)\b/i.test(ultima);
+      if (cambia) return `Hecho. Filas modificadas por la última sentencia: ${db.getRowsModified()}`;
+      if (/^(SELECT|WITH|VALUES|EXPLAIN)\b/i.test(ultima)) return "La consulta no devolvió ninguna fila.";
+      return "Hecho.";
+    }
+
     // Ejecuta y pinta el resultado. Devuelve las tablas, o el error como texto.
     function corre(db, sql, salida) {
       const t0 = performance.now();
@@ -132,7 +141,7 @@ const BaseDeDatos = (() => {
         const ms = `${(performance.now() - t0).toFixed(1)} ms`;
         salida.innerHTML = tablas.length
           ? `${tablas.map(hoja).join("")}<p class="apunte">${ms}</p>`
-          : `<p class="sql-nota">Hecho. Filas modificadas por la última sentencia: ${db.getRowsModified()} · ${ms}</p>`;
+          : `<p class="sql-nota">${sinTabla(db, sql)}</p><p class="apunte">${ms}</p>`;
         return { tablas };
       } catch (e) {
         salida.innerHTML = `<p class="sql-error">Error: ${esc(e.message)}</p>`;
