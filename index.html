@@ -2,132 +2,307 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Crisomber · Aprende programación</title>
-  <meta name="description" content="Páginas web educativas e interactivas para aprender programación desde cero.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Crisomber · Programación y tecnología, fácil y con humor</title>
+  <meta name="description" content="Historias de tecnología en videos cortos y cursos gratis en español para practicar programación en el navegador.">
   <meta name="color-scheme" content="light dark">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
-  <script src="js/tema.js"></script>
-  <link rel="stylesheet" href="css/global.css">
-  <link rel="stylesheet" href="css/inicio.css?v=3">
+  <meta name="theme-color" content="#12131A">
+  <link rel="canonical" href="https://crisomber.github.io/conoceme/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:site_name" content="Crisomber">
+  <meta property="og:title" content="Crisomber · Programación y tecnología, fácil y con humor">
+  <meta property="og:description" content="Historias de tecnología en videos cortos y cursos gratis en español para practicar en el navegador.">
+  <meta property="og:url" content="https://crisomber.github.io/conoceme/">
+  <meta property="og:image" content="https://crisomber.github.io/conoceme/img/sitio/compartir-2d.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Crisomber dibujado en blanco y negro sobre rayos de color">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="img/sitio/favicon.ico" sizes="32x32">
+  <link rel="icon" href="img/sitio/icono-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="img/sitio/icono-180.png">
+  <link rel="preload" href="fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="js/tema.js?v=2"></script>
+  <link rel="stylesheet" href="css/marca.css?v=1">
+  <link rel="stylesheet" href="css/global.css?v=2">
+  <link rel="stylesheet" href="css/inicio.css?v=4">
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
   <header class="site-header" data-ocultar-al-bajar data-boton-tema>
     <div class="wrap header-inner">
-      <a class="brand" href="#inicio" aria-label="Inicio">
-        <span class="brand-mark" aria-hidden="true">&gt;_</span>
-        <span class="brand-name">Crisomber</span>
-      </a>
-      <nav aria-label="Principal">
-        <ul class="nav-list">
-          <li><a href="#sobre-mi">Sobre mí</a></li>
-          <li><a href="#cursos">Cursos</a></li>
-          <li><a href="#contacto">Contacto</a></li>
-        </ul>
-      </nav>
+      <a class="brand" href="#inicio">Crisomber</a>
+      <button class="menu-boton" type="button" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú"></button>
+      <div class="site-menu" id="menu">
+        <nav aria-label="Principal">
+          <ul class="nav-list">
+            <li><a href="#videos">Videos</a></li>
+            <li><a href="#cursos">Cursos</a></li>
+            <li><a href="#sobre-mi">Sobre mí</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </nav>
+        <div class="herramientas" data-herramientas></div>
+      </div>
     </div>
   </header>
 
   <main id="contenido">
-    <!-- 1. Hero -->
-    <section class="hero" id="inicio" aria-labelledby="hero-titulo">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">Hola, soy Crisomber</p>
-          <h1 id="hero-titulo">Creo páginas para que aprendas a <span class="hl">programar</span> haciendo.</h1>
-          <p class="lead">Cursos interactivos, gratuitos y en español: lees un concepto, lo pruebas en el navegador y avanzas a tu ritmo. Sin instalar nada.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#cursos">Ver los cursos <span aria-hidden="true">↓</span></a>
-            <a class="btn btn-ghost" href="#sobre-mi">Conóceme</a>
+    <!-- 1. Portada -->
+    <section class="portada rayos" id="inicio" aria-labelledby="titulo">
+      <div class="portada-dentro">
+        <div class="portada-texto">
+          <h1 id="titulo">
+            <span class="linea linea--chica titular contorno"><span>Programación</span> <span>y</span> <span>tecnología,</span></span>
+            <span class="linea linea--grande titular contorno"><span>fácil</span> <span>y</span> <br><span>con</span> <span>humor</span></span>
+          </h1>
+          <p class="portada-lead">Cuento historias de tecnología en videos cortos y hago cursos gratis para que practiques en el navegador.</p>
+          <div class="portada-botones">
+            <a class="btn" href="#videos">Ver los videos</a>
+            <a class="btn btn--blanco" href="#cursos">Ver los cursos</a>
           </div>
         </div>
 
-        <figure class="terminal" aria-label="Ejemplo de terminal con una ruta de aprendizaje">
-          <div class="terminal-bar" aria-hidden="true">
-            <span></span><span></span><span></span>
-            <p>ruta-de-aprendizaje.sh</p>
+        <div class="portada-personaje">
+          <!-- El personaje va por capas para que js/vivo.js mueva la mano, la cabeza y la cara -->
+          <div class="vivo" data-vivo role="img" aria-label="Crisomber dibujado en blanco y negro, saludando con la mano">
+            <svg class="vivo-hueco" viewBox="0 0 961 1117" aria-hidden="true"><path fill="#050505" d="M762 797Q820 776 880 797L868 822Q850 846 812 850Q780 848 772 822Z"/></svg>
+            <img class="vivo-mano" src="img/personaje/vivo-mano.webp" srcset="img/personaje/vivo-mano-m.webp 179w, img/personaje/vivo-mano.webp 299w" sizes="(min-width: 900px) 200px, 26vw" width="299" height="448" alt="">
+            <img class="vivo-cuerpo" src="img/personaje/vivo-cuerpo.webp" srcset="img/personaje/vivo-cuerpo-m.webp 571w, img/personaje/vivo-cuerpo.webp 951w" sizes="(min-width: 900px) 620px, 80vw" width="951" height="555" alt="" fetchpriority="high">
+            <div class="vivo-cabeza">
+              <img src="img/personaje/vivo-cabeza.webp" srcset="img/personaje/vivo-cabeza-m.webp 321w, img/personaje/vivo-cabeza.webp 535w" sizes="(min-width: 900px) 350px, 46vw" width="535" height="637" alt="" fetchpriority="high">
+              <svg class="vivo-cara" viewBox="306.6 263 961 1117" aria-hidden="true" fill="#050505" stroke="#050505" stroke-linecap="round" stroke-linejoin="round" stroke-width="0">
+                <g class="vivo-ojo"><g class="vivo-parpado"><ellipse cx="710.6" cy="684" rx="46.3" ry="63"/><ellipse class="vivo-brillo" cx="696.6" cy="657" rx="10.6" ry="13" fill="#fdfdfd"/></g></g>
+                <g class="vivo-ojo"><g class="vivo-parpado"><ellipse cx="893.5" cy="675.4" rx="42.7" ry="63.7"/><ellipse class="vivo-brillo" cx="879.5" cy="648.4" rx="10.6" ry="13" fill="#fdfdfd"/></g></g>
+                <g class="vivo-cejas" transform="translate(0 -13)" stroke-width="26.5"><path d="M672.4 586.7L746.4 590.1"/><path d="M855 588.3L919.2 569.7"/></g>
+                <path class="vivo-boca" stroke-width="8" d="M764 787Q809 795 854 787C850.4 841.4 767.6 841.4 764 787Z"/>
+                <path class="vivo-dientes" fill="#fdfdfd" d="M770.3 789Q809 796 847.7 789Q809 814 770.3 789Z"/>
+                <ellipse class="vivo-lengua" cx="809" cy="819" rx="19.8" ry="6" fill="#8d8d8d"/>
+              </svg>
+            </div>
           </div>
-          <pre class="terminal-body"><code><span class="t-prompt">$</span> aprender --tema bases-de-datos
-<span class="t-ok">✓</span> Conceptos y modelo relacional
-<span class="t-ok">✓</span> Consultas SQL esenciales
-<span class="t-ok">✓</span> Laboratorio en el navegador
-<span class="t-prompt">$</span> aprender --siguiente
-<span class="t-wait">…</span> javascript  <span class="t-dim"># próximamente</span>
-<span class="t-prompt">$</span> <span class="t-cursor" aria-hidden="true">▍</span></code></pre>
-        </figure>
+          <p class="globo portada-globo" data-globo>¡Hola! Soy Crisomber</p>
+        </div>
       </div>
     </section>
 
-    <!-- 2. Sobre mí -->
-    <section class="section" id="sobre-mi" aria-labelledby="sobre-titulo">
-      <div class="wrap about-grid">
-        <div class="photo-frame">
-          <img src="img/crisomber.webp" alt="Foto de Crisomber" loading="lazy">
+    <!-- 2. Videos -->
+    <section class="videos" id="videos" aria-labelledby="videos-titulo">
+      <div class="wrap videos-cabeza">
+        <h2 class="titular" id="videos-titulo" data-entra>Historias que <br>se ven rápido</h2>
+        <!-- Los filtros los muestra js/inicio.js -->
+        <div class="filtros" role="group" aria-label="Filtrar videos por tema" hidden>
+          <button type="button" aria-pressed="true" data-filtro="">Todos</button>
+          <button type="button" aria-pressed="false" data-filtro="Historias">Historias</button>
+          <button type="button" aria-pressed="false" data-filtro="Duelos">Duelos</button>
+          <button type="button" aria-pressed="false" data-filtro="Explicaciones">Explicaciones</button>
         </div>
-        <div>
-          <p class="section-num" aria-hidden="true">01</p>
-          <h2 id="sobre-titulo">Sobre mí</h2>
-          <p class="about-lead">Soy <strong>Crisomber</strong>, autodidacta en tecnología con enfoque en ciberseguridad y desarrollo web.</p>
-          <p>Aprendo construyendo y enseñando: cada tema que estudio lo convierto en un curso interactivo, porque explicarlo con claridad es la mejor prueba de que lo entendí. Comparto ese proceso en páginas gratuitas y en español, y en videos cortos en Instagram. Si tienes una idea, una propuesta o quieres colaborar, escríbeme.</p>
-          <ul class="facts">
-            <li><span class="fact-k">Enfoque</span> Ciberseguridad y desarrollo web</li>
-            <li><span class="fact-k">Herramientas</span> Kali Linux, Python, VS Code, Git</li>
-            <li><span class="fact-k">Contenido</span> Cursos y TikTok / Reels</li>
+      </div>
+      <p class="solo-lector" role="status" id="videos-cuenta"></p>
+
+      <!-- Para añadir un video: copia un <li>, cambia el nombre, el enlace, el
+           tema (Historias, Duelos, Explicaciones o Comunidad) y la duración, y
+           guarda en img/videos/ su portada (nombre-320.webp y nombre-560.webp)
+           y tres capturas (nombre-c1.webp a nombre-c3.webp). -->
+      <ul class="carril" id="lista-videos" data-cascada>
+        <li class="video" data-video="jobs-vs-linus" data-tema="Historias" data-entra>
+          <a href="https://www.instagram.com/reel/Dhf6suYOSQP/">
+            <span class="video-marco"><img src="img/videos/jobs-vs-linus-560.webp" srcset="img/videos/jobs-vs-linus-320.webp 320w, img/videos/jobs-vs-linus-560.webp 560w" sizes="(min-width: 900px) 264px, 226px" width="560" height="996" alt="Steve Jobs y Linus Torvalds con un contrato que dice NO" loading="lazy"></span>
+            <strong>Le dijo que no a Steve Jobs</strong>
+            <span class="video-dato">Historias · 1:08</span>
+          </a>
+        </li>
+        <li class="video" data-video="comandos-git" data-tema="Explicaciones" data-entra>
+          <a href="https://www.instagram.com/reel/DhVpQegO_CI/">
+            <span class="video-marco"><img src="img/videos/comandos-git-560.webp" srcset="img/videos/comandos-git-320.webp 320w, img/videos/comandos-git-560.webp 560w" sizes="(min-width: 900px) 264px, 226px" width="560" height="996" alt="El personaje toma una foto, rodeado de comandos de Git" loading="lazy"></span>
+            <strong>10 comandos de Git que vas a usar todos los días</strong>
+            <span class="video-dato">Explicaciones · 1:30</span>
+          </a>
+        </li>
+        <li class="video" data-video="stallman-open-source" data-tema="Historias" data-entra>
+          <a href="https://www.instagram.com/reel/DhdV9FWOgZv/">
+            <span class="video-marco"><img src="img/videos/stallman-open-source-560.webp" srcset="img/videos/stallman-open-source-320.webp 320w, img/videos/stallman-open-source-560.webp 560w" sizes="(min-width: 900px) 264px, 226px" width="560" height="996" alt="Richard Stallman y Linus Torvalds levantan un trofeo que dice open source" loading="lazy"></span>
+            <strong>¿Quién creó el open source?</strong>
+            <span class="video-dato">Historias · 1:48</span>
+          </a>
+        </li>
+        <li class="video" data-video="base-de-datos" data-tema="Explicaciones" data-entra>
+          <a href="https://www.instagram.com/reel/DhasbaRuSxy/">
+            <span class="video-marco"><img src="img/videos/base-de-datos-560.webp" srcset="img/videos/base-de-datos-320.webp 320w, img/videos/base-de-datos-560.webp 560w" sizes="(min-width: 900px) 264px, 226px" width="560" height="996" alt="Doña Base, la encargada de la base de datos, en su ventanilla" loading="lazy"></span>
+            <strong>Así funciona una base de datos</strong>
+            <span class="video-dato">Explicaciones · 1:28</span>
+          </a>
+        </li>
+        <li class="video" data-video="nubes" data-tema="Duelos" data-entra>
+          <a href="https://www.instagram.com/reel/DhRud5JMjFg/">
+            <span class="video-marco"><img src="img/videos/nubes-560.webp" srcset="img/videos/nubes-320.webp 320w, img/videos/nubes-560.webp 560w" sizes="(min-width: 900px) 264px, 226px" width="560" height="996" alt="Tres nubes con cara: AWS, Google Cloud y Azure" loading="lazy"></span>
+            <strong>AWS vs Google Cloud vs Azure: ¿cuál te conviene?</strong>
+            <span class="video-dato">Duelos · 1:05</span>
+          </a>
+        </li>
+        <li class="video" data-video="linus-linux-git" data-tema="Historias" data-entra>
+          <a href="https://www.instagram.com/reel/DhYRfsGOHAd/">
+            <span class="video-marco"><img src="img/videos/linus-linux-git-560.webp" srcset="img/videos/linus-linux-git-320.webp 320w, img/videos/linus-linux-git-560.webp 560w" sizes="(min-width: 900px) 264px, 226px" width="560" height="996" alt="Foto dibujada de Linus Torvalds con el pingüino de Linux y el logo de Git" loading="lazy"></span>
+            <strong>Linus Torvalds cambió el mundo dos veces</strong>
+            <span class="video-dato">Historias · 1:42</span>
+          </a>
+        </li>
+        <li class="video" data-video="gabe-newell" data-tema="Historias" data-entra>
+          <a href="https://www.instagram.com/reel/Dha9k3JOSXs/">
+            <span class="video-marco"><img src="img/videos/gabe-newell-560.webp" srcset="img/videos/gabe-newell-320.webp 320w, img/videos/gabe-newell-560.webp 560w" sizes="(min-width: 900px) 264px, 226px" width="560" height="996" alt="Gabe Newell se lleva los juegos de Windows en una mudanza" loading="lazy"></span>
+            <strong>Dejó Windows y se llevó los juegos a Linux</strong>
+            <span class="video-dato">Historias · 1:41</span>
+          </a>
+        </li>
+        <li class="video" data-video="cpp-vs-rust-ia" data-tema="Duelos" data-entra>
+          <a href="https://www.instagram.com/reel/DhdbAqEO-FO/">
+            <span class="video-marco"><img src="img/videos/cpp-vs-rust-ia-560.webp" srcset="img/videos/cpp-vs-rust-ia-320.webp 320w, img/videos/cpp-vs-rust-ia-560.webp 560w" sizes="(min-width: 900px) 264px, 226px" width="560" height="996" alt="C++ y Rust con guantes de box junto a un robot de IA" loading="lazy"></span>
+            <strong>C++ vs Rust: ¿cuál mueve la IA?</strong>
+            <span class="video-dato">Duelos · 1:18</span>
+          </a>
+        </li>
+        <li class="video" data-video="linus-nvidia" data-tema="Historias" data-entra>
+          <a href="https://www.instagram.com/reel/DhYkEfuONMM/">
+            <span class="video-marco"><img src="img/videos/linus-nvidia-560.webp" srcset="img/videos/linus-nvidia-320.webp 320w, img/videos/linus-nvidia-560.webp 560w" sizes="(min-width: 900px) 264px, 226px" width="560" height="996" alt="Linus Torvalds y el robot de NVIDIA; la mano de Linus sale pixelada" loading="lazy"></span>
+            <strong>Linux vs NVIDIA</strong>
+            <span class="video-dato">Historias · 1:38</span>
+          </a>
+        </li>
+        <li class="video" data-video="opus" data-tema="Duelos" data-entra>
+          <a href="https://www.instagram.com/reel/DhPUQ_jufaF/">
+            <span class="video-marco"><img src="img/videos/opus-560.webp" srcset="img/videos/opus-320.webp 320w, img/videos/opus-560.webp 560w" sizes="(min-width: 900px) 264px, 226px" width="560" height="996" alt="Un 5.6 grande con el texto: una décima que sí se nota" loading="lazy"></span>
+            <strong>Claude Opus 5.5 vs 5.6: una décima que sí se nota</strong>
+            <span class="video-dato">Duelos · 0:55</span>
+          </a>
+        </li>
+        <li class="video" data-video="gracias-700" data-tema="Comunidad" data-entra>
+          <a href="https://www.instagram.com/reel/Dha94pBOzVs/">
+            <span class="video-marco"><img src="img/videos/gracias-700-560.webp" srcset="img/videos/gracias-700-320.webp 320w, img/videos/gracias-700-560.webp 560w" sizes="(min-width: 900px) 264px, 226px" width="560" height="996" alt="El personaje celebra los 700 seguidores con todos sus amigos" loading="lazy"></span>
+            <strong>¡Gracias por los 700!</strong>
+            <span class="video-dato">Comunidad · 0:36</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="wrap videos-pie">
+        <a class="btn" href="https://www.instagram.com/crisomber.dev/">Ver todos en Instagram</a>
+        <div class="flechas" hidden>
+          <button type="button" data-mueve="-1" aria-label="Videos anteriores" aria-controls="lista-videos"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button>
+          <button type="button" data-mueve="1" aria-label="Más videos" aria-controls="lista-videos"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
+        </div>
+        <!-- Aquí se asoma la personita (js/personita.js) -->
+        <div class="videos-personita" data-personita='{"fija": "no", "ver": "#lista-videos .video"}' aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- 3. Cursos -->
+    <section class="cursos" id="cursos" aria-labelledby="cursos-titulo">
+      <div class="wrap">
+        <div class="cursos-cabeza">
+          <div class="cursos-texto">
+            <h2 class="titular" id="cursos-titulo" data-entra>Practica gratis <span>en el navegador</span></h2>
+            <p data-entra>Seis cursos en español, sin instalar nada.</p>
+          </div>
+          <img class="cursos-personaje" src="img/personaje/explica.webp" width="751" height="720" alt="" loading="lazy" data-entra="asoma">
+        </div>
+
+        <!-- Para añadir un curso: copia un <li> y cambia la página, el ícono, el
+             color (--color) y los textos. curso--ancho ocupa dos columnas. -->
+        <ul class="lista-cursos" id="lista-cursos" data-cascada>
+          <li class="curso curso--ancho" style="--color: var(--cielo)" data-entra="salta">
+            <a href="base-de-datos.html">
+              <span class="curso-icono"><img src="img/iconos/base-de-datos.webp" width="388" height="447" alt="" loading="lazy"></span>
+              <span class="curso-texto"><strong>Bases de datos</strong><span>24 ejercicios y laboratorio SQL</span></span>
+            </a>
+          </li>
+          <li class="curso" style="--color: var(--coral)" data-entra="salta">
+            <a href="ingles.html">
+              <span class="curso-icono"><img src="img/iconos/ingles.webp" width="419" height="371" alt="" loading="lazy"></span>
+              <span class="curso-texto"><strong>Inglés desde cero</strong><span>60 ejercicios</span></span>
+            </a>
+          </li>
+          <li class="curso" style="--color: var(--verde)" data-entra="salta">
+            <a href="fundamentos.html">
+              <span class="curso-icono"><img src="img/iconos/fundamentos.webp" width="486" height="440" alt="" loading="lazy"></span>
+              <span class="curso-texto"><strong>Fundamentos</strong><span>60 ejercicios</span></span>
+            </a>
+          </li>
+          <li class="curso" style="--color: var(--verde)" data-entra="salta">
+            <a href="git-github.html">
+              <span class="curso-icono"><img src="img/iconos/git.webp" width="363" height="520" alt="" loading="lazy"></span>
+              <span class="curso-texto"><strong>Git y GitHub</strong><span>60 ejercicios</span></span>
+            </a>
+          </li>
+          <li class="curso" style="--color: var(--coral)" data-entra="salta">
+            <a href="html-css.html">
+              <span class="curso-icono"><img src="img/iconos/html-css.webp" width="507" height="405" alt="" loading="lazy"></span>
+              <span class="curso-texto"><strong>HTML y CSS</strong><span>60 ejercicios</span></span>
+            </a>
+          </li>
+          <li class="curso curso--ancho" style="--color: var(--cielo)" data-entra="salta">
+            <a href="javascript.html">
+              <span class="curso-icono"><img src="img/iconos/javascript.webp" width="346" height="359" alt="" loading="lazy"></span>
+              <span class="curso-texto"><strong>JavaScript</strong><span>60 ejercicios</span></span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. Sobre mí -->
+    <section class="sobre" id="sobre-mi" aria-labelledby="sobre-titulo">
+      <div class="wrap">
+        <h2 class="titular contorno" id="sobre-titulo" data-entra>Este soy yo, <br>en tres versiones</h2>
+        <div class="versiones" data-cascada>
+          <figure class="version version--persona" data-entra="golpe" style="--ladeo: -3deg">
+            <div class="version-marco"><img src="img/crisomber-760.webp" width="760" height="1013" alt="Foto de Crisomber en blanco y negro" loading="lazy"></div>
+            <figcaption>En persona</figcaption>
+          </figure>
+          <figure class="version version--dibujo" data-entra="golpe" style="--ladeo: 3deg">
+            <div class="version-marco"><img src="img/personaje/tranquilo.webp" width="549" height="760" alt="Crisomber en dibujo" loading="lazy"></div>
+            <figcaption>En dibujo</figcaption>
+          </figure>
+          <figure class="version version--tres-d" data-entra="golpe" style="--ladeo: -3deg">
+            <div class="version-marco" data-tres-d="img/personaje/tres-d.mp4"><img src="img/personaje/tres-d.webp" width="648" height="760" alt="Crisomber en 3D, saludando" loading="lazy"></div>
+            <figcaption>En 3D</figcaption>
+          </figure>
+        </div>
+        <div class="sobre-texto">
+          <p data-entra>Soy autodidacta, con enfoque en ciberseguridad y desarrollo web. Aprendo construyendo y enseñando: cada tema que estudio lo convierto en un curso, porque explicarlo con claridad es la mejor prueba de que lo entendí.</p>
+          <p data-entra><strong>Trabajo con</strong> <br>Kali Linux, Python, VS Code y Git</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Contacto -->
+    <section class="contacto rayos" id="contacto" aria-labelledby="contacto-titulo">
+      <div class="wrap contacto-dentro">
+        <div class="contacto-texto">
+          <h2 class="titular contorno" id="contacto-titulo" data-entra>¿Una idea? <br>Escríbeme</h2>
+          <p data-entra><a class="btn btn--blanco" href="mailto:crisomber2004@gmail.com">crisomber2004@gmail.com</a></p>
+          <ul class="redes" data-entra>
+            <li><a href="https://www.instagram.com/crisomber.dev/"><strong>Instagram</strong> <span>@crisomber.dev</span></a></li>
+            <li><a href="https://github.com/Crisomber"><strong>GitHub</strong> <span>@Crisomber</span></a></li>
+            <li><a href="https://www.linkedin.com/in/cristopher-gonzalez-mart%C3%ADnez-32608b294/"><strong>LinkedIn</strong> <span>Cristopher González</span></a></li>
           </ul>
         </div>
-      </div>
-    </section>
-
-    <!-- 3. Productos -->
-    <section class="section section-alt" id="cursos" aria-labelledby="cursos-titulo">
-      <div class="wrap">
-        <p class="section-num" aria-hidden="true">02</p>
-        <h2 id="cursos-titulo">Mis páginas de aprendizaje</h2>
-        <p class="section-intro">Cada página es un curso completo y autocontenido. Empieza por la que está disponible; las demás llegan pronto.</p>
-
-        <!-- Las tarjetas se generan desde js/inicio.js (arreglo CURSOS) -->
-        <ul class="cards" id="lista-cursos">
-          <noscript>
-            <li class="card">
-              <h3 class="card-title"><a href="base-de-datos.html">Principios de Bases de Datos</a></h3>
-              <p>Curso interactivo de bases de datos y SQL.</p>
-            </li>
-          </noscript>
-        </ul>
-      </div>
-    </section>
-
-    <!-- 4. Contacto -->
-    <section class="section" id="contacto" aria-labelledby="contacto-titulo">
-      <div class="wrap contact">
-        <div>
-          <p class="section-num" aria-hidden="true">03</p>
-          <h2 id="contacto-titulo">Hablemos</h2>
-          <p class="section-intro">¿Tienes una idea para un curso, encontraste un error o solo quieres saludar? Escríbeme o sígueme.</p>
-        </div>
-        <ul class="socials">
-          <li><a href="https://github.com/Crisomber"><span class="s-k">GitHub</span><span class="s-v">@Crisomber</span></a></li>
-          <li><a href="mailto:crisomber2004@gmail.com"><span class="s-k">Correo</span><span class="s-v">crisomber2004@gmail.com</span></a></li>
-          <li><a href="https://www.linkedin.com/in/cristopher-gonzalez-mart%C3%ADnez-32608b294/"><span class="s-k">LinkedIn</span><span class="s-v">Cristopher González</span></a></li>
-          <li><a href="https://www.instagram.com/crisomber.dev/"><span class="s-k">Instagram</span><span class="s-v">@crisomber.dev</span></a></li>
-        </ul>
+        <img class="contacto-personaje" src="img/personaje/pulgar-arriba.webp" width="851" height="960" alt="" loading="lazy" data-entra="asoma">
       </div>
     </section>
   </main>
 
-  <!-- 5. Footer -->
   <footer class="site-footer">
-    <div class="wrap footer-inner">
+    <div class="wrap">
       <p>© <span id="anio">2026</span> Crisomber</p>
-      <p class="footer-note">Hecho con HTML, CSS y ganas de enseñar.</p>
+      <p>Tux: Larry Ewing y The GIMP · Logo de Git: Jason Long, CC BY 3.0 (modificado)</p>
+      <button class="pausa" type="button" data-pausa hidden></button>
     </div>
   </footer>
 
-  <script src="js/global.js"></script>
-  <script src="js/inicio.js?v=4"></script>
+  <script src="js/global.js?v=2"></script>
+  <script src="js/vivo.js?v=1"></script>
+  <script src="js/inicio.js?v=5"></script>
 </body>
 </html>

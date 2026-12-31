@@ -1,25 +1,26 @@
 // =========================================================
 // Cuenta y progreso — compartido por todas las páginas
-// Cárgalo al final del <body>, después del script de Supabase y antes
-// de js/global.js (o en cualquier orden después del script de Supabase,
-// no importa mientras sea antes de usarlo):
-//   <script src="https://unpkg.com/@supabase/supabase-js@2.47.10/dist/umd/supabase.js"></script>
-//   <script src="js/auth.js"></script>
+// Cárgalo al final del <body>, después del script de Supabase:
+//   <script src="https://unpkg.com/@supabase/supabase-js@2.47.10/dist/umd/supabase.js" defer></script>
+//   <script src="js/auth.js" defer></script>
+// Al terminar lanza el evento "cuenta-lista" en document. Si Supabase no
+// carga (sin conexión), la página sigue funcionando sin cuenta.
 //
 // Con data-boton-cuenta en el header añade el botón de cuenta:
 //   <header class="site-header" data-boton-cuenta>
-// El botón se añade al final de .header-inner (estilos en css/global.css).
+// El botón se añade en [data-herramientas] o, si no hay, al final de
+// .header-inner (estilos en css/global.css).
 //
 // Expone window.Cuenta con:
 //   Cuenta.usuario()                        -> objeto de usuario o null
 //   Cuenta.alCambiar(cb)                    -> cb(usuario|null) ahora y cada vez que cambia
 //                                              el usuario (entrar/salir); no en renovaciones de sesión
-//   Cuenta.guardarProgreso(curso, clave, valor)   -> Promise
-//   Cuenta.guardarVarios(curso, [{clave, valor}]) -> Promise (una sola petición)
-//   Cuenta.cargarProgreso(curso)                  -> Promise<Map clave->valor>
+//   Cuenta.guardarProgreso(curso, clave, valor)   -> Promise<true si se guardó>
+//   Cuenta.guardarVarios(curso, [{clave, valor}]) -> Promise<true si se guardó> (una sola petición)
+//   Cuenta.cargarProgreso(curso)                  -> Promise<Map clave->valor> (con .error = true si falló)
 //   Cuenta.borrarProgreso(curso, prefijoClave)    -> Promise (borra las claves que empiezan con el prefijo)
 // =========================================================
-{
+if (window.supabase) {
   const URL_PROYECTO = "https://apqltzxlcmtsoxypmvcd.supabase.co";
   const LLAVE_PUBLICA = "sb_publishable_1dTrQXOnfeD9jBlyfmYmxA_U45WXrT1";
 
@@ -64,6 +65,7 @@
       { onConflict: "user_id,curso,clave" }
     );
     if (error) reportarError("guardar tu progreso", error);
+    return !error;
   }
 
   function guardarProgreso(curso, clave, valor) {
@@ -79,6 +81,7 @@
       .eq("curso", curso);
     if (error) {
       reportarError("cargar tu progreso", error);
+      mapa.error = true;
       return mapa;
     }
     (data || []).forEach((fila) => mapa.set(fila.clave, fila.valor));
@@ -155,7 +158,14 @@
     const mensaje = fondo.querySelector(".cuenta-mensaje");
     let modo = "entrar";
 
+    // Mientras está abierta, el teclado no sale de la ventana; al cerrar, el foco vuelve a donde estaba
+    let volver = null;
+    let detenidos = [];
+
     function abrir() {
+      volver = document.activeElement;
+      detenidos = [...document.body.children].filter((e) => e !== fondo && !e.inert && !e.matches("script, .cuenta-aviso"));
+      detenidos.forEach((e) => { e.inert = true; });
       fondo.hidden = false;
       mensaje.textContent = "";
       mensaje.classList.remove("es-error");
@@ -164,6 +174,11 @@
     }
     function cerrar() {
       fondo.hidden = true;
+      detenidos.forEach((e) => { e.inert = false; });
+      detenidos = [];
+      volver?.focus({ preventScroll: true });
+      // En el teléfono el botón se quedó dentro del menú cerrado
+      if (document.activeElement !== volver) document.querySelector(".menu-boton")?.focus({ preventScroll: true });
     }
 
     tabs.forEach((tab) => {
@@ -180,7 +195,12 @@
 
     fondo.querySelector(".cuenta-modal-cerrar").addEventListener("click", cerrar);
     fondo.addEventListener("click", (e) => { if (e.target === fondo) cerrar(); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !fondo.hidden) cerrar(); });
+    // Escape cierra solo la ventana, no también el menú del teléfono
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape" || fondo.hidden) return;
+      e.stopPropagation();
+      cerrar();
+    }, true);
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -233,7 +253,7 @@
     aviso.className = "cuenta-aviso";
     aviso.setAttribute("role", "alert");
     aviso.hidden = true;
-    contenedor.append(aviso);
+    document.body.append(aviso); // en el teléfono el botón vive dentro del menú: el aviso va aparte
     let temporizadorAviso;
     listenersError.push((accion) => {
       aviso.textContent = `No se pudo ${accion}. Revisa tu conexión.`;
@@ -273,10 +293,12 @@
       }
     });
 
-    (header.querySelector(".header-inner") || header).append(contenedor);
+    (header.querySelector("[data-herramientas]") || header.querySelector(".header-inner") || header).append(contenedor);
   }
 
   document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll("[data-boton-cuenta]").forEach(crearBotonCuenta);
   });
+
+  document.dispatchEvent(new CustomEvent("cuenta-lista"));
 }

@@ -1,0 +1,244 @@
+/* =========================================================
+   La marca: colores, letra, rayos, botones y personaje.
+   Lo cargan todas las páginas, antes que css/global.css.
+
+   La idea sale de las portadas de los videos: rayos de color,
+   letra ancha con contorno grueso y el personaje en blanco y negro.
+   ========================================================= */
+
+/* Letras del sitio (licencia abierta OFL, en la carpeta fuentes/) */
+@font-face {
+  font-family: "Archivo"; src: url("../fuentes/archivo.woff2") format("woff2");
+  font-weight: 400 900; font-stretch: 100% 125%; font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono"; src: url("../fuentes/jetbrains-mono.woff2") format("woff2");
+  font-weight: 500 800; font-display: swap;
+}
+/* En un curso de código cada signo se ve tal cual: «===», «=>» y «!=» sin fundirse */
+.mono, code, pre, kbd, samp, textarea { font-variant-ligatures: none; }
+
+/* Ángulos animables: así los rayos giran sin JavaScript */
+@property --giro { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+@property --arranque { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+
+/* ---------- Colores ---------- */
+:root {
+  --tinta: #12131A;
+  --blanco: #FFFFFF;
+  --amarillo: #FFD23F;   --amarillo-2: #FFC61A;
+  --azul: #2468F2;       --azul-2: #1B55D6;
+  --naranja: #FF7A4D;    --naranja-2: #FF6C3B;
+  --morado: #6B35E8;
+  --verde: #3CCFB4;      --verde-2: #2FC0A6;
+  --cielo: #4C8DFF;      --cielo-2: #3B7DF5;
+  --coral: #FF8A66;      --coral-2: #FF7A52;
+  --gris-tinta: #C3C6D4;     /* texto secundario sobre tinta */
+  --borde-tinta: #6A6E84;    /* contornos sobre tinta */
+
+  /* Lo que cambia con el modo oscuro */
+  --papel: #FFFFFF;
+  --superficie: #FFFFFF;
+  --texto: #12131A;
+  --texto-2: #4B4E5E;
+  --raya: #12131A;
+  --crema: #FFF3C4;
+  --bien: #BDF3E4;
+  --mal: #FFDACE;
+  --codigo: #F0EEE6;
+  --enlace: #1B55D6;
+  --foco: #1B55D6;
+
+  --letra: "Archivo", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --letra-codigo: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+
+  --lado: clamp(20px, 5vw, 64px);
+  --maximo: 1240px;
+  --radio: 20px;
+
+  /* Movimiento: entra rápido, rebota un poco y se queda quieto */
+  --sale: cubic-bezier(.16, 1, .3, 1);
+  --rebote: cubic-bezier(.34, 1.56, .64, 1);
+
+  color-scheme: light;
+}
+@supports (transition-timing-function: linear(0, 1)) {
+  :root { --rebote: linear(0, .009, .037 1.7%, .153 3.6%, .776 10.3%, 1.001 13.2%, 1.15 16.5%, 1.196 19%, 1.189 21.9%, 1.011 31.7%, .964 36.7%, .966 41.6%, 1.006 53.6%, 1.007 63.4%, 1); }
+}
+
+:root[data-theme="dark"] {
+  --papel: #16171F;
+  --superficie: #20222D;
+  --texto: #F4F2EA;
+  --texto-2: #BCBFCE;
+  --raya: #747891;
+  --crema: #3A3114;
+  --bien: #15493D;
+  --mal: #58291B;
+  --codigo: #2A2C38;
+  --enlace: #9DBEFF;
+  --foco: #FFD23F;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --papel: #16171F; --superficie: #20222D; --texto: #F4F2EA; --texto-2: #BCBFCE; --raya: #747891;
+    --crema: #3A3114; --bien: #15493D; --mal: #58291B; --codigo: #2A2C38; --enlace: #9DBEFF; --foco: #FFD23F;
+    color-scheme: dark;
+  }
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 92px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0; background: var(--papel); color: var(--texto);
+  font: 400 1.0625rem/1.5 var(--letra);
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  overflow-wrap: break-word;
+}
+img, svg, video { display: block; max-width: 100%; }
+img { height: auto; }
+h1, h2, h3, h4, p { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+a { color: var(--enlace); -webkit-tap-highlight-color: transparent; }
+
+:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; border-radius: 6px; }
+
+.solo-lector {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
+/* ---------- Titulares ---------- */
+.titular { font-stretch: 125%; font-weight: 900; text-transform: uppercase; word-spacing: .12em; line-height: 1.04; text-wrap: balance; overflow-wrap: normal; }
+/* Lo que ya se mide con el ancho de la pantalla no crece con la letra del teléfono: se saldría */
+.titular, .brand, .enlace-directo, .portada-globo { -webkit-text-size-adjust: none; text-size-adjust: none; }
+
+/* Contorno grueso, como en las portadas. El grosor va en em: crece con la letra */
+.contorno {
+  --grosor: .2em;
+  -webkit-text-stroke: var(--grosor) var(--tinta); paint-order: stroke fill;
+  text-shadow: 0 calc(var(--grosor) * .55) 0 var(--tinta);
+}
+
+/* ---------- Rayos ----------
+   Uso: <section class="rayos" style="--r1:…; --r2:…; --rx:50%; --ry:70%">
+   r1 y r2 son los dos tonos; rx y ry, de dónde salen. */
+.rayos { position: relative; isolation: isolate; overflow: hidden; overflow: clip; background-color: var(--r1); }
+.rayos::before {
+  content: ""; position: absolute; inset: 0; z-index: -2;
+  background: repeating-conic-gradient(from calc(4deg + var(--giro) + var(--arranque)) at var(--rx, 50%) var(--ry, 60%),
+    var(--r1) 0deg 8.9deg, var(--r2) 9deg 17.9deg, var(--r1) 18deg);
+}
+/* Puntos de imprenta en las orillas, como en las portadas */
+.rayos::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .5;
+  background: radial-gradient(circle, var(--tinta) 1.1px, transparent 1.5px) 0 0 / 7px 7px;
+  -webkit-mask-image: radial-gradient(farthest-corner at var(--rx, 50%) var(--ry, 60%), transparent 62%, #000 118%);
+  mask-image: radial-gradient(farthest-corner at var(--rx, 50%) var(--ry, 60%), transparent 62%, #000 118%);
+}
+/* Giran al avanzar por la página: el movimiento lo pone quien lee */
+@supports (animation-timeline: view()) {
+  .rayos::before { animation: girar linear both; animation-timeline: view(); }
+}
+@keyframes girar { from { --giro: -16deg; } to { --giro: 20deg; } }
+
+/* ---------- Botones ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 54px; padding: 10px 22px;
+  background: var(--amarillo); color: var(--tinta);
+  border: 3px solid var(--tinta); border-radius: 14px; box-shadow: 0 5px 0 var(--tinta);
+  font: 800 1.0625rem/1.2 var(--letra); text-align: center; text-decoration: none; cursor: pointer;
+  transition: transform .16s var(--sale), box-shadow .16s var(--sale), background-color .16s;
+}
+.btn--blanco { background: var(--blanco); }
+.btn--tinta { background: var(--tinta); color: var(--blanco); }
+.btn--linea { background: transparent; color: inherit; border-color: currentColor; box-shadow: none; }
+@media (hover: hover) {
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--tinta); }
+  .btn--linea:hover { box-shadow: none; background: color-mix(in srgb, currentColor 14%, transparent); }
+}
+.btn:active { transform: translateY(5px); box-shadow: 0 0 0 var(--tinta); transition-duration: .05s; }
+.btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+.btn svg { flex: none; }
+
+/* ---------- Globo de diálogo ---------- */
+.globo {
+  background: var(--blanco); color: var(--tinta);
+  border: 3px solid var(--tinta); border-radius: 20px 20px 20px 4px;
+  padding: .55em .85em; font-weight: 800; line-height: 1.15;
+}
+
+/* ---------- Barra de avance ---------- */
+.avance { display: flex; flex-direction: column; gap: 8px; }
+.avance-textos { display: flex; justify-content: space-between; gap: 12px; font-weight: 800; font-size: 1rem; }
+.avance-textos strong { font-variant-numeric: tabular-nums; }
+.avance-riel { height: 18px; border: 3px solid var(--tinta); border-radius: 99px; background: var(--blanco); overflow: hidden; }
+.avance-riel > span {
+  display: block; height: 100%; width: 100%; background: var(--amarillo);
+  transform: translateX(calc(var(--hecho, 0) * 100% - 100%)); border-radius: 0 99px 99px 0;
+  transition: transform .9s var(--sale);
+}
+
+/* ---------- El personaje de la portada, por capas ----------
+   Tres imágenes (mano, cuerpo y cabeza) y la cara dibujada encima.
+   js/vivo.js mueve la cabeza, los ojos y la mano. */
+.vivo { position: relative; aspect-ratio: 961 / 1117; user-select: none; -webkit-user-select: none; }
+.vivo > *, .vivo-cabeza > * { position: absolute; max-width: none; }
+.vivo-hueco, .vivo-cabeza, .vivo-cara { inset: 0; width: 100%; height: 100%; overflow: visible; }
+.vivo-mano { left: 65.869%; top: 41.003%; width: 31.113%; height: auto; transform-origin: 63% 94%; }
+.vivo-cuerpo { left: .52%; top: 50.313%; width: 98.959%; height: auto; }
+.vivo-cabeza { transform-origin: 45.8% 58.1%; }
+.vivo-cabeza img { left: 13.944%; top: .448%; width: 55.671%; height: auto; }
+
+/* ---------- Entradas al bajar por la página ----------
+   js/global.js pone .con-js en <html> y .visto cuando el bloque aparece.
+   Sin JavaScript, o con «menos movimiento», todo está a la vista. */
+.con-js [data-entra]:not(.visto) { opacity: 0; }
+.con-js [data-entra].visto { animation: entra-sube .7s var(--sale) var(--espera, 0s) backwards; }
+.con-js [data-entra="salta"].visto { animation: entra-salta .85s var(--rebote) var(--espera, 0s) backwards; }
+.con-js [data-entra="asoma"].visto { animation: entra-asoma .95s var(--rebote) var(--espera, 0s) backwards; }
+.con-js [data-entra="golpe"].visto { animation: entra-golpe .6s var(--rebote) var(--espera, 0s) backwards; }
+@keyframes entra-sube  { from { opacity: 0; translate: 0 34px; } }
+@keyframes entra-salta { from { opacity: 0; scale: .55; rotate: var(--ladeo, -5deg); } 12% { opacity: 1; } }
+@keyframes entra-asoma { from { opacity: 0; translate: 0 62%; } 10% { opacity: 1; } }
+@keyframes entra-golpe { from { opacity: 0; scale: 1.5; rotate: var(--ladeo, -3deg); } 20% { opacity: 1; } }
+
+/* ---------- Pie ---------- */
+.site-footer { background: var(--tinta); color: var(--gris-tinta); font-size: .875rem; line-height: 1.5; }
+.site-footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 28px; padding-block: 24px 28px; }
+.site-footer a { color: inherit; }
+.site-footer :focus-visible { outline-color: var(--amarillo); }
+.pausa {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; border: 0; background: none;
+  color: var(--blanco); font-weight: 700; font-size: .9375rem; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px;
+}
+
+.wrap { width: min(100% - 2 * var(--lado), var(--maximo)); margin-inline: auto; }
+
+/* ---------- Cambiar de página ----------
+   El ícono del curso viaja de la portada a su página (navegadores que lo permiten). */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+::view-transition-group(*) { animation-duration: .45s; animation-timing-function: var(--sale); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .28s; }
+
+/* ---------- Menos movimiento ----------
+   Lo pide el sistema, o el botón «Pausar animaciones» del pie (data-quieto). */
+:root[data-quieto] { scroll-behavior: auto; }
+:root[data-quieto] *, :root[data-quieto] *::before, :root[data-quieto] *::after { animation: none !important; transition: none !important; }
+:root[data-quieto] [data-entra] { opacity: 1 !important; }
+:root[data-quieto]::view-transition-group(*), :root[data-quieto]::view-transition-old(*), :root[data-quieto]::view-transition-new(*) { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  [data-entra] { opacity: 1 !important; }
+}
+@media print { [data-entra] { opacity: 1 !important; } }
