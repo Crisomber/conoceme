@@ -4,8 +4,9 @@
   <meta charset="UTF-8">
   <!-- GitHub Pages enseña esta página cuando un enlace no existe, en cualquier
        carpeta: <base> hace que los estilos y las imágenes se encuentren igual.
-       Si algún día la página cambia de dirección, cambia también esta línea. -->
+       Fuera de /conoceme/ (la copia de Cloudflare o un dominio propio) apunta a la raíz. -->
   <base href="/conoceme/">
+  <script>if (!location.pathname.startsWith("/conoceme/")) document.querySelector("base").href = "/";</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Página no encontrada · Crisomber</title>
   <meta name="robots" content="noindex">
