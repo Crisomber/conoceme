@@ -1,268 +1,301 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fundamentos de programación — Crisomber</title>
-<meta name="description" content="Fundamentos de programación: variables, tipos de datos, condicionales, bucles y funciones explicados en español, con 60 ejercicios interactivos.">
-<script src="js/tema.js"></script>
-<link rel="stylesheet" href="css/global.css">
-<style>
-:root{
-  --bg:#f6f7fb; --card:#ffffff; --text:#1d2433; --muted:#5b6578; --line:#e2e6ef;
-  --accent:#7c3aed; --accent-soft:#efe6fd; --ok:#1f8a4c; --ok-soft:#e3f5ea;
-  --bad:#c0392b; --bad-soft:#fbe7e5; --warn-soft:#fff6db; --code:#f0f2f8;
-  --ink:var(--text); --f-display:system-ui,sans-serif; --f-mono:ui-monospace,"Cascadia Code",Consolas,monospace;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#11141b; --card:#1a1f2a; --text:#e7eaf1; --muted:#9aa3b5; --line:#2c3342;
-    --accent:#b794f6; --accent-soft:#2f2347; --ok:#4cc884; --ok-soft:#173326;
-    --bad:#ff7a6b; --bad-soft:#3a1f1c; --warn-soft:#3a3218; --code:#232937;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#11141b; --card:#1a1f2a; --text:#e7eaf1; --muted:#9aa3b5; --line:#2c3342;
-  --accent:#b794f6; --accent-soft:#2f2347; --ok:#4cc884; --ok-soft:#173326;
-  --bad:#ff7a6b; --bad-soft:#3a1f1c; --warn-soft:#3a3218; --code:#232937;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.page-header{background:var(--card);border-bottom:1px solid var(--line)}
-.wrap{max-width:900px;margin:0 auto;padding:0 16px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 8px}
-h1{font-size:1.25rem;margin:0}
-nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px}
-nav button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--text);padding:8px 14px;border-radius:999px;cursor:pointer;font-weight:600}
-nav button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
-h1,nav button{transition:color .15s,background-color .15s,border-color .15s}
-h1:hover{color:var(--accent)}
-nav button:hover,nav button:focus-visible{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
-nav button[aria-selected="true"]:hover{background:color-mix(in srgb,var(--accent) 85%,var(--text));color:#fff}
-nav button:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
-main{padding:24px 0 60px}
-section.topic{display:none}
-section.topic.active{display:block}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px}
-h2{margin:0 0 4px;font-size:1.5rem}
-h3{margin:22px 0 8px;font-size:1.1rem}
-h3:first-child{margin-top:0}
-.sub{color:var(--muted);margin:0 0 8px}
-table{border-collapse:collapse;width:100%;margin:8px 0 12px;font-size:.95rem}
-th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
-th{background:var(--accent-soft)}
-.tablewrap{overflow-x:auto}
-ul{padding-left:20px;margin:6px 0}
-li{margin:4px 0}
-.ex{font-style:italic}
-.no{color:var(--bad);text-decoration:line-through}
-.tip{background:var(--warn-soft);border-radius:10px;padding:10px 14px;margin:10px 0}
-.en{background:var(--code);border-radius:6px;padding:1px 6px;font-style:italic;font-family:var(--f-mono)}
-ol.exercises{list-style:none;padding:0;margin:0;counter-reset:q}
-ol.exercises li{counter-increment:q;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;transition:background .2s}
-ol.exercises li::before{content:counter(q) ". ";font-weight:700;color:var(--accent)}
-ol.exercises li.ok{background:var(--ok-soft);border-color:var(--ok)}
-ol.exercises li.bad{background:var(--bad-soft);border-color:var(--bad)}
-.q{display:inline}
-.hint{color:var(--muted);font-size:.9rem}
-input[type=text]{font:inherit;padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text);min-width:120px;max-width:100%}
-.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.opts label{border:1px solid var(--line);border-radius:8px;padding:5px 10px;cursor:pointer;background:var(--bg)}
-.opts input{margin-right:6px}
-.fb{display:block;margin-top:6px;font-size:.92rem;font-weight:600}
-li.ok .fb{color:var(--ok)} li.bad .fb{color:var(--bad)}
-.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
-.btn{border:0;border-radius:8px;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
-.btn.sec{background:transparent;color:var(--text);border:1px solid var(--line)}
-.score{font-weight:700;font-size:1.05rem}
-.site-footer p{color:var(--muted);text-align:center;font-size:.85rem;padding:0;margin:0}
-footer.page-footer{color:var(--muted);text-align:center;font-size:.85rem;padding:20px 16px}
-@media (max-width:560px){ .card{padding:16px} h2{font-size:1.3rem} }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fundamentos de programación · Crisomber</title>
+  <meta name="description" content="Variables, condiciones, bucles y funciones: la base para cualquier lenguaje. Con 60 ejercicios con respuesta al momento.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#12131A">
+  <link rel="canonical" href="https://crisomber.github.io/conoceme/fundamentos.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:site_name" content="Crisomber">
+  <meta property="og:title" content="Fundamentos de programación, curso gratis en español">
+  <meta property="og:description" content="Variables, condiciones, bucles y funciones: la base para cualquier lenguaje.">
+  <meta property="og:url" content="https://crisomber.github.io/conoceme/fundamentos.html">
+  <meta property="og:image" content="https://crisomber.github.io/conoceme/img/sitio/compartir-2d.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="img/sitio/favicon.ico" sizes="32x32">
+  <link rel="icon" href="img/sitio/icono-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="img/sitio/icono-180.png">
+  <link rel="preload" href="fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="js/tema.js?v=2"></script>
+  <link rel="stylesheet" href="css/marca.css?v=1">
+  <link rel="stylesheet" href="css/global.css?v=2">
+  <link rel="stylesheet" href="css/curso.css?v=1">
+  <noscript><style>.parte[hidden] { display: block !important; }</style></noscript>
 </head>
-<body>
-<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<body style="--c1: var(--verde); --c2: var(--verde-2)" data-codigo>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-<header class="site-header" data-ocultar-al-bajar data-boton-tema data-boton-cuenta>
-  <div class="wrap header-inner">
-    <a class="brand" href="index.html" aria-label="Inicio">
-      <span class="brand-mark" aria-hidden="true">&gt;_</span>
-      <span class="brand-name">Crisomber</span>
-    </a>
-    <nav aria-label="Principal">
-      <ul class="nav-list">
-        <li><a href="index.html#sobre-mi">Sobre mí</a></li>
-        <li><a href="index.html#cursos" aria-current="page">Cursos</a></li>
-        <li><a href="index.html#contacto">Contacto</a></li>
-      </ul>
-    </nav>
-  </div>
-</header>
-
-<header class="page-header">
-  <div class="wrap">
-    <div class="top">
-      <h1>🧠 Fundamentos de programación</h1>
+  <header class="site-header" data-ocultar-al-bajar data-boton-tema data-boton-cuenta>
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">Crisomber</a>
+      <a class="enlace-directo" href="index.html#cursos"><span class="sobra">Todos los </span>cursos</a>
+      <button class="menu-boton" type="button" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú"></button>
+      <div class="site-menu" id="menu">
+        <nav class="solo-menu" aria-label="Principal">
+          <ul class="nav-list">
+            <li><a href="index.html#videos">Videos</a></li>
+            <li><a href="index.html#cursos">Cursos</a></li>
+            <li><a href="index.html#sobre-mi">Sobre mí</a></li>
+            <li><a href="index.html#contacto">Contacto</a></li>
+          </ul>
+        </nav>
+        <div class="herramientas" data-herramientas></div>
+      </div>
     </div>
-    <nav role="tablist" id="tabs">
-      <button role="tab" data-t="t1" aria-selected="true">1. Variables y tipos</button>
-      <button role="tab" data-t="t2" aria-selected="false">2. Condicionales</button>
-      <button role="tab" data-t="t3" aria-selected="false">3. Bucles y funciones</button>
-    </nav>
-  </div>
-</header>
+  </header>
 
-<main class="wrap" id="contenido">
+  <section class="curso-portada rayos" aria-labelledby="curso-titulo">
+    <div class="wrap">
+      <div class="curso-titulo" style="--largo: 10.7">
+        <h1 class="titular contorno" id="curso-titulo"><span class="grande"><span>Fundamentos</span></span> <span class="chica">de programación</span></h1>
+        <p>Variables, condiciones, bucles y funciones: la base para cualquier lenguaje.</p>
+      </div>
+      <img class="curso-imagen" src="img/iconos/fundamentos.webp" width="486" height="440" alt="" style="--alto: 88">
+      <div class="avance" data-avance><p class="avance-textos"><span>Tu avance</span> <strong>0 de 60</strong></p><div class="avance-riel" aria-hidden="true"><span></span></div></div>
+    </div>
+  </section>
 
-<!-- ============ T1 ============ -->
-<section class="topic active" id="t1">
-  <div class="card">
-    <h2>1 · Variables y tipos de datos</h2>
-    <p class="sub">Qué es una variable, cómo se declara y los tipos de datos más básicos.</p>
+  <main id="contenido" class="curso-cuerpo">
+    <div class="curso-lado">
+      <div class="avance" data-avance><p class="avance-textos"><span>Tu avance</span> <strong>0 de 60</strong></p><div class="avance-riel" aria-hidden="true"><span></span></div></div>
+      <nav class="partes" aria-label="Partes del curso">
+        <a href="#t1" aria-current="true"><span class="parte-numero">1</span><span class="parte-nombre">Variables y tipos</span><span class="parte-hechos" aria-hidden="true"></span><span class="solo-lector" data-hechos></span></a>
+        <a href="#t2"><span class="parte-numero">2</span><span class="parte-nombre">Condicionales</span><span class="parte-hechos" aria-hidden="true"></span><span class="solo-lector" data-hechos></span></a>
+        <a href="#t3"><span class="parte-numero">3</span><span class="parte-nombre">Bucles y funciones</span><span class="parte-hechos" aria-hidden="true"></span><span class="solo-lector" data-hechos></span></a>
+      </nav>
+      <div class="curso-personita" data-personita='{"fija": "no", "lado": "izquierda", "ver": ".parte:not([hidden]) .leccion > *, .parte:not([hidden]) .practica"}' aria-hidden="true"></div>
+    </div>
 
-    <h3>1. ¿Qué es una variable?</h3>
-    <p>Una variable es como una caja con una etiqueta: le pones un nombre y adentro guardas un valor que puedes usar o cambiar más adelante.</p>
-    <ul>
-      <li>El nombre de una variable no puede empezar con un número: <span class="en">let edad2 = 25;</span> <span class="no">let 2edad = 25;</span></li>
-      <li>Tampoco puede tener espacios: se suele escribir en <i>camelCase</i>: <span class="en">let miEdad = 25;</span> <span class="no">let mi edad = 25;</span></li>
-    </ul>
+    <div class="curso-partes">
+      <!-- ============ 1 ============ -->
+      <article class="parte" id="t1" aria-labelledby="t1-titulo" data-nombre="Variables y tipos" data-numero="1">
+        <div class="leccion">
+        <h2 class="titular" id="t1-titulo" tabindex="-1">Variables y tipos de datos</h2>
 
-    <h3>2. Declarar y asignar</h3>
-    <div class="tablewrap"><table>
-      <tr><th>Palabra clave</th><th>¿Para qué sirve?</th></tr>
-      <tr><td><span class="en">let</span></td><td>Variable que sí va a cambiar de valor</td></tr>
-      <tr><td><span class="en">const</span></td><td>Variable que NO va a cambiar (constante)</td></tr>
-      <tr><td><span class="en">var</span></td><td>Forma antigua de declarar; hoy se evita</td></tr>
-    </table></div>
-    <p>Declarar y asignar en un solo paso: <span class="en">let edad = 25;</span></p>
+        <p class="entrada">Qué es una variable, cómo se declara y los tipos de datos más básicos.</p>
 
-    <h3>3. Tipos de datos básicos</h3>
-    <div class="tablewrap"><table>
-      <tr><th>Tipo</th><th>Ejemplo</th></tr>
-      <tr><td>Texto (string)</td><td><span class="en">"Hola mundo"</span></td></tr>
-      <tr><td>Número (number)</td><td><span class="en">25</span></td></tr>
-      <tr><td>Booleano (boolean)</td><td><span class="en">true</span> / <span class="en">false</span></td></tr>
-    </table></div>
-    <p>El texto siempre va entre comillas, aunque parezca un número: <span class="en">"25"</span> es texto, no número.</p>
+        <h3>¿Qué es una variable?</h3>
 
-    <h3>4. Operadores aritméticos</h3>
-    <div class="tablewrap"><table>
-      <tr><th>Operador</th><th>Nombre</th><th>Ejemplo</th></tr>
-      <tr><td><span class="en">+</span></td><td>Suma</td><td>5 + 3 → 8</td></tr>
-      <tr><td><span class="en">-</span></td><td>Resta</td><td>5 - 3 → 2</td></tr>
-      <tr><td><span class="en">*</span></td><td>Multiplicación</td><td>5 * 3 → 15</td></tr>
-      <tr><td><span class="en">/</span></td><td>División</td><td>6 / 3 → 2</td></tr>
-      <tr><td><span class="en">%</span></td><td>Módulo (resto)</td><td>7 % 2 → 1</td></tr>
-    </table></div>
-    <div class="tip">💡 El símbolo <b>%</b> no es "porcentaje" aquí: te da el <b>resto</b> de una división. Sirve mucho para saber si un número es par: <span class="en">n % 2 === 0</span>.</div>
-  </div>
-  <div class="card">
-    <h2>Ejercicios — Variables y tipos</h2>
-    <p class="sub">20 ejercicios. Escribe o elige la respuesta y pulsa <b>Comprobar</b>.</p>
-    <ol class="exercises" data-set="t1"></ol>
-    <div class="actions"><button class="btn" data-check="t1">Comprobar</button><button class="btn sec" data-reset="t1">Reiniciar</button><span class="score" id="score-t1"></span></div>
-  </div>
-</section>
+        <p>Una variable es como una caja con una etiqueta: le pones un nombre y adentro guardas un valor que puedes usar o cambiar más adelante.</p>
 
-<!-- ============ T2 ============ -->
-<section class="topic" id="t2">
-  <div class="card">
-    <h2>2 · Condicionales</h2>
-    <p class="sub">Cómo hacer que el código tome decisiones según una condición.</p>
+        <ul>
+          <li>El nombre de una variable no puede empezar con un número: <span class="en">let edad2 = 25;</span> <span class="no">let 2edad = 25;</span></li>
+          <li>Tampoco puede tener espacios: se suele escribir en <i>camelCase</i>: <span class="en">let miEdad = 25;</span> <span class="no">let mi edad = 25;</span></li>
+        </ul>
 
-    <h3>1. if / else</h3>
-    <p><span class="en">if (condición) { ... } else { ... }</span> ejecuta un bloque u otro según si la condición es verdadera o falsa.</p>
-    <div class="tablewrap"><table>
-      <tr><th>Tipo</th><th>Forma</th></tr>
-      <tr><td>Si se cumple</td><td><span class="en">if (edad >= 18) { ... }</span></td></tr>
-      <tr><td>Si NO se cumple</td><td><span class="en">else { ... }</span></td></tr>
-    </table></div>
-    <p>Los paréntesis <span class="en">( )</span> son obligatorios para la condición, y las llaves <span class="en">{ }</span> para el bloque de código: <span class="no">if x > 5 then</span></p>
+        <h3>Declarar y asignar</h3>
 
-    <h3>2. else if (varias condiciones)</h3>
-    <p>Para encadenar más de dos caminos usamos <span class="en">else if</span>:</p>
-    <p><span class="en">if (nota >= 90) { "A" } else if (nota >= 60) { "B" } else { "C" }</span></p>
+        <table class="tabla">
+          <thead><tr><th scope="col">Palabra clave</th><th scope="col">¿Para qué sirve?</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><span class="en">let</span></th><td>Variable que sí va a cambiar de valor</td></tr>
+            <tr><th scope="row"><span class="en">const</span></th><td>Variable que NO va a cambiar (constante)</td></tr>
+            <tr><th scope="row"><span class="en">var</span></th><td>Forma antigua de declarar; hoy se evita</td></tr>
+          </tbody>
+        </table>
 
-    <h3>3. Operadores de comparación</h3>
-    <div class="tablewrap"><table>
-      <tr><th>Operador</th><th>Significado</th></tr>
-      <tr><td><span class="en">==</span></td><td>Igual a</td></tr>
-      <tr><td><span class="en">!=</span></td><td>Diferente de</td></tr>
-      <tr><td><span class="en">&gt;</span></td><td>Mayor que</td></tr>
-      <tr><td><span class="en">&lt;</span></td><td>Menor que</td></tr>
-      <tr><td><span class="en">&gt;=</span></td><td>Mayor o igual que</td></tr>
-      <tr><td><span class="en">&lt;=</span></td><td>Menor o igual que</td></tr>
-    </table></div>
+        <p>Declarar y asignar en un solo paso: <span class="en">let edad = 25;</span></p>
 
-    <h3>4. Operadores lógicos</h3>
-    <div class="tablewrap"><table>
-      <tr><th>Operador</th><th>Significado</th><th>Ejemplo</th></tr>
-      <tr><td><span class="en">&amp;&amp;</span></td><td>Y (ambas deben ser verdaderas)</td><td>true &amp;&amp; false → false</td></tr>
-      <tr><td><span class="en">||</span></td><td>O (al menos una verdadera)</td><td>true || false → true</td></tr>
-      <tr><td><span class="en">!</span></td><td>No (invierte el valor)</td><td>!true → false</td></tr>
-    </table></div>
-    <div class="tip">💡 <b>&amp;&amp;</b> es exigente: necesita que TODO sea verdadero. <b>||</b> es flexible: se conforma con que UNO solo lo sea.</div>
-  </div>
-  <div class="card">
-    <h2>Ejercicios — Condicionales</h2>
-    <p class="sub">20 ejercicios. Escribe o elige la respuesta y pulsa <b>Comprobar</b>.</p>
-    <ol class="exercises" data-set="t2"></ol>
-    <div class="actions"><button class="btn" data-check="t2">Comprobar</button><button class="btn sec" data-reset="t2">Reiniciar</button><span class="score" id="score-t2"></span></div>
-  </div>
-</section>
+        <h3>Tipos de datos básicos</h3>
 
-<!-- ============ T3 ============ -->
-<section class="topic" id="t3">
-  <div class="card">
-    <h2>3 · Bucles y funciones</h2>
-    <p class="sub">Cómo repetir código con bucles y cómo agruparlo en funciones reutilizables.</p>
+        <table class="tabla">
+          <thead><tr><th scope="col">Tipo</th><th scope="col">Ejemplo</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Texto (string)</th><td><span class="en">"Hola mundo"</span></td></tr>
+            <tr><th scope="row">Número (number)</th><td><span class="en">25</span></td></tr>
+            <tr><th scope="row">Booleano (boolean)</th><td><span class="en">true</span> / <span class="en">false</span></td></tr>
+          </tbody>
+        </table>
 
-    <h3>1. Bucle for</h3>
-    <p><span class="en">for (let i = 0; i &lt; 5; i++) { ... }</span> repite el código mientras la condición sea verdadera, cambiando un contador en cada vuelta.</p>
-    <div class="tablewrap"><table>
-      <tr><th>Parte</th><th>Qué hace</th></tr>
-      <tr><td><span class="en">let i = 0</span></td><td>Valor inicial del contador</td></tr>
-      <tr><td><span class="en">i &lt; 5</span></td><td>Condición de parada: sigue mientras sea verdadera</td></tr>
-      <tr><td><span class="en">i++</span></td><td>Qué cambia en cada vuelta (suma 1)</td></tr>
-    </table></div>
+        <p>El texto siempre va entre comillas, aunque parezca un número: <span class="en">"25"</span> es texto, no número.</p>
 
-    <h3>2. Bucle while</h3>
-    <p><span class="en">while (condición) { ... }</span> repite el código mientras la condición sea verdadera, sin un contador fijo de antemano.</p>
-    <div class="tablewrap"><table>
-      <tr><th>for</th><th>while</th></tr>
-      <tr><td>Sabes de antemano cuántas vueltas das</td><td>Solo sabes cuándo parar</td></tr>
-    </table></div>
-    <div class="tip">💡 Si la condición de un <span class="en">while</span> nunca se vuelve falsa, el programa queda en un <b>bucle infinito</b>.</div>
+        <h3>Operadores aritméticos</h3>
 
-    <h3>3. Funciones</h3>
-    <p>Una función agrupa código para reutilizarlo sin copiarlo y pegarlo varias veces: <span class="en">function saludar(nombre) { return "Hola " + nombre; }</span></p>
+        <table class="tabla">
+          <thead><tr><th scope="col">Operador</th><th scope="col">Nombre</th><th scope="col">Ejemplo</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><span class="en">+</span></th><td>Suma</td><td>5 + 3 → 8</td></tr>
+            <tr><th scope="row"><span class="en">-</span></th><td>Resta</td><td>5 - 3 → 2</td></tr>
+            <tr><th scope="row"><span class="en">*</span></th><td>Multiplicación</td><td>5 * 3 → 15</td></tr>
+            <tr><th scope="row"><span class="en">/</span></th><td>División</td><td>6 / 3 → 2</td></tr>
+            <tr><th scope="row"><span class="en">%</span></th><td>Módulo (resto)</td><td>7 % 2 → 1</td></tr>
+          </tbody>
+        </table>
 
-    <h3>4. Parámetros y return</h3>
-    <div class="tablewrap"><table>
-      <tr><th>Término</th><th>Qué es</th></tr>
-      <tr><td>Parámetro</td><td>El nombre que recibe la función (<span class="en">nombre</span> en el ejemplo de arriba)</td></tr>
-      <tr><td>Argumento</td><td>El valor real que le pasas al llamarla: <span class="en">saludar("Ana")</span></td></tr>
-      <tr><td><span class="en">return</span></td><td>Lo que la función entrega como resultado</td></tr>
-    </table></div>
-    <p>Sin <span class="en">return</span>, una función no entrega nada: <span class="en">function doble(n) { return n * 2; }</span> <span class="no">function doble(n) { n * 2; }</span></p>
-  </div>
-  <div class="card">
-    <h2>Ejercicios — Bucles y funciones</h2>
-    <p class="sub">20 ejercicios. Escribe o elige la respuesta y pulsa <b>Comprobar</b>.</p>
-    <ol class="exercises" data-set="t3"></ol>
-    <div class="actions"><button class="btn" data-check="t3">Comprobar</button><button class="btn sec" data-reset="t3">Reiniciar</button><span class="score" id="score-t3"></span></div>
-  </div>
-</section>
+        <div class="consejo">
+          <span class="consejo-cara" data-entra="salta"><img src="img/personaje/cara.webp" width="168" height="168" alt="" loading="lazy"></span>
+          <p class="globo" data-entra="salta" style="--ladeo: 3deg">El símbolo <b>%</b> no es "porcentaje" aquí: te da el <b>resto</b> de una división. Sirve mucho para saber si un número es par: <span class="en">n % 2 === 0</span>.</p>
+        </div>
+        </div>
 
-</main>
-<footer class="page-footer">Curso de fundamentos de programación · Practica todas las veces que quieras 🙂</footer>
+        <section class="practica" aria-labelledby="t1-practica">
+          <div class="practica-asoma"><p class="globo">¿Practicamos?</p><div data-personita='{"fija": "no", "ver": ".parte:not([hidden]) .practica"}' aria-hidden="true"></div></div>
+          <h2 class="titular" id="t1-practica">Ahora te toca</h2>
+          <p>Un ejercicio a la vez, con respuesta al momento.</p>
+          <div class="ejercicios" data-ejercicios="t1"><noscript><p>Los ejercicios necesitan JavaScript para funcionar.</p></noscript></div>
+        </section>
+      </article>
 
-<script src="https://unpkg.com/@supabase/supabase-js@2.47.10/dist/umd/supabase.js"></script>
-<script src="js/auth.js"></script>
-<script src="js/ejercicios.js"></script>
-<script src="js/global.js"></script>
-<script>
-// type "f" = fill (q contains ___), "c" = choice
+      <!-- ============ 2 ============ -->
+      <article class="parte" id="t2" aria-labelledby="t2-titulo" data-nombre="Condicionales" data-numero="2" hidden>
+        <div class="leccion">
+        <h2 class="titular titular--largo" id="t2-titulo" tabindex="-1">Condicionales</h2>
+
+        <p class="entrada">Cómo hacer que el código tome decisiones según una condición.</p>
+
+        <h3>if / else</h3>
+
+        <p><span class="en">if (condición) { ... } else { ... }</span> ejecuta un bloque u otro según si la condición es verdadera o falsa.</p>
+
+        <table class="tabla">
+          <thead><tr><th scope="col">Tipo</th><th scope="col">Forma</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Si se cumple</th><td><span class="en">if (edad &gt;= 18) { ... }</span></td></tr>
+            <tr><th scope="row">Si NO se cumple</th><td><span class="en">else { ... }</span></td></tr>
+          </tbody>
+        </table>
+
+        <p>Los paréntesis <span class="en">( )</span> son obligatorios para la condición, y las llaves <span class="en">{ }</span> para el bloque de código: <span class="no">if x &gt; 5 then</span></p>
+
+        <h3>else if (varias condiciones)</h3>
+
+        <p>Para encadenar más de dos caminos usamos <span class="en">else if</span>:</p>
+
+        <p class="ejemplo mono">if (nota &gt;= 90) { "A" } else if (nota &gt;= 60) { "B" } else { "C" }</p>
+
+        <h3>Operadores de comparación</h3>
+
+        <table class="tabla">
+          <thead><tr><th scope="col">Operador</th><th scope="col">Significado</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><span class="en">==</span></th><td>Igual a</td></tr>
+            <tr><th scope="row"><span class="en">!=</span></th><td>Diferente de</td></tr>
+            <tr><th scope="row"><span class="en">&gt;</span></th><td>Mayor que</td></tr>
+            <tr><th scope="row"><span class="en">&lt;</span></th><td>Menor que</td></tr>
+            <tr><th scope="row"><span class="en">&gt;=</span></th><td>Mayor o igual que</td></tr>
+            <tr><th scope="row"><span class="en">&lt;=</span></th><td>Menor o igual que</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Operadores lógicos</h3>
+
+        <table class="tabla tabla--apila" role="table">
+          <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Operador</th><th scope="col" role="columnheader">Significado</th><th scope="col" role="columnheader">Ejemplo</th></tr></thead>
+          <tbody role="rowgroup">
+            <tr role="row"><th scope="row" role="rowheader"><span class="en">&amp;&amp;</span></th><td role="cell" data-etiqueta="Significado">Y (ambas deben ser verdaderas)</td><td role="cell" data-etiqueta="Ejemplo">true &amp;&amp; false → false</td></tr>
+            <tr role="row"><th scope="row" role="rowheader"><span class="en">||</span></th><td role="cell" data-etiqueta="Significado">O (al menos una verdadera)</td><td role="cell" data-etiqueta="Ejemplo">true || false → true</td></tr>
+            <tr role="row"><th scope="row" role="rowheader"><span class="en">!</span></th><td role="cell" data-etiqueta="Significado">No (invierte el valor)</td><td role="cell" data-etiqueta="Ejemplo">!true → false</td></tr>
+          </tbody>
+        </table>
+
+        <div class="consejo">
+          <span class="consejo-cara" data-entra="salta"><img src="img/personaje/cara.webp" width="168" height="168" alt="" loading="lazy"></span>
+          <p class="globo" data-entra="salta" style="--ladeo: 3deg"><b>&amp;&amp;</b> es exigente: necesita que TODO sea verdadero. <b>||</b> es flexible: se conforma con que UNO solo lo sea.</p>
+        </div>
+        </div>
+
+        <section class="practica" aria-labelledby="t2-practica">
+          <div class="practica-asoma"><p class="globo">¿Practicamos?</p><div data-personita='{"fija": "no", "ver": ".parte:not([hidden]) .practica"}' aria-hidden="true"></div></div>
+          <h2 class="titular" id="t2-practica">Ahora te toca</h2>
+          <p>Un ejercicio a la vez, con respuesta al momento.</p>
+          <div class="ejercicios" data-ejercicios="t2"><noscript><p>Los ejercicios necesitan JavaScript para funcionar.</p></noscript></div>
+        </section>
+      </article>
+
+      <!-- ============ 3 ============ -->
+      <article class="parte" id="t3" aria-labelledby="t3-titulo" data-nombre="Bucles y funciones" data-numero="3" hidden>
+        <div class="leccion">
+        <h2 class="titular" id="t3-titulo" tabindex="-1">Bucles y funciones</h2>
+
+        <p class="entrada">Cómo repetir código con bucles y cómo agruparlo en funciones reutilizables.</p>
+
+        <h3>Bucle for</h3>
+
+        <p><span class="en">for (let i = 0; i &lt; 5; i++) { ... }</span> repite el código mientras la condición sea verdadera, cambiando un contador en cada vuelta.</p>
+
+        <table class="tabla">
+          <thead><tr><th scope="col">Parte</th><th scope="col">Qué hace</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><span class="en">let i = 0</span></th><td>Valor inicial del contador</td></tr>
+            <tr><th scope="row"><span class="en">i &lt; 5</span></th><td>Condición de parada: sigue mientras sea verdadera</td></tr>
+            <tr><th scope="row"><span class="en">i++</span></th><td>Qué cambia en cada vuelta (suma 1)</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Bucle while</h3>
+
+        <p><span class="en">while (condición) { ... }</span> repite el código mientras la condición sea verdadera, sin un contador fijo de antemano.</p>
+
+        <table class="tabla">
+          <thead><tr><th scope="col">for</th><th scope="col">while</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Sabes de antemano cuántas vueltas das</th><td>Solo sabes cuándo parar</td></tr>
+          </tbody>
+        </table>
+
+        <div class="consejo">
+          <span class="consejo-cara" data-entra="salta"><img src="img/personaje/cara.webp" width="168" height="168" alt="" loading="lazy"></span>
+          <p class="globo" data-entra="salta" style="--ladeo: 3deg">Si la condición de un <span class="en">while</span> nunca se vuelve falsa, el programa queda en un <b>bucle infinito</b>.</p>
+        </div>
+
+        <h3>Funciones</h3>
+
+        <p>Una función agrupa código para reutilizarlo sin copiarlo y pegarlo varias veces: <span class="en">function saludar(nombre) { return "Hola " + nombre; }</span></p>
+
+        <h3>Parámetros y return</h3>
+
+        <table class="tabla">
+          <thead><tr><th scope="col">Término</th><th scope="col">Qué es</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Parámetro</th><td>El nombre que recibe la función (<span class="en">nombre</span> en el ejemplo de arriba)</td></tr>
+            <tr><th scope="row">Argumento</th><td>El valor real que le pasas al llamarla: <span class="en">saludar("Ana")</span></td></tr>
+            <tr><th scope="row"><span class="en">return</span></th><td>Lo que la función entrega como resultado</td></tr>
+          </tbody>
+        </table>
+
+        <p>Sin <span class="en">return</span>, una función no entrega nada: <span class="en">function doble(n) { return n * 2; }</span> <span class="no">function doble(n) { n * 2; }</span></p>
+        </div>
+
+        <section class="practica" aria-labelledby="t3-practica">
+          <div class="practica-asoma"><p class="globo">¿Practicamos?</p><div data-personita='{"fija": "no", "ver": ".parte:not([hidden]) .practica"}' aria-hidden="true"></div></div>
+          <h2 class="titular" id="t3-practica">Ahora te toca</h2>
+          <p>Un ejercicio a la vez, con respuesta al momento.</p>
+          <div class="ejercicios" data-ejercicios="t3"><noscript><p>Los ejercicios necesitan JavaScript para funcionar.</p></noscript></div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <!-- js/ejercicios.js cambia este cierre según la parte abierta y el avance -->
+  <section class="cierre rayos" id="cierre" aria-labelledby="cierre-titulo">
+    <div class="wrap">
+      <div class="cierre-texto">
+        <h2 class="titular contorno" id="cierre-titulo">¿Qué curso sigue?</h2>
+        <p id="cierre-frase">Hay seis, todos gratis y en español:</p>
+        <p><a class="btn btn--tinta" id="cierre-enlace" href="index.html#cursos">Ver todos los cursos</a></p>
+      </div>
+      <img id="cierre-personaje" src="img/personaje/senala-derecha.webp" width="703" height="720" alt="" loading="lazy">
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© <span id="anio">2026</span> Crisomber</p>
+      <button class="pausa" type="button" data-pausa hidden></button>
+    </div>
+  </footer>
+
+  <script src="js/global.js?v=2"></script>
+  <script src="js/ejercicios.js?v=2"></script>
+  <script>
+// "f" = completar (la pregunta lleva ___) · "c" = elegir una opción
+// q pregunta · h pista · a respuestas aceptadas (o el número de la opción correcta) · o opciones · e explicación
 const DATA = {
   "t1": [
     {t:"f", q:"Para declarar una variable en JavaScript usamos la palabra clave ___", h:"palabra clave", a:["let"], e:"También existen var y const, pero let es la más usada hoy."},
@@ -332,7 +365,10 @@ const DATA = {
   ]
 };
 
-Ejercicios.iniciar({ curso: "fundamentos", data: DATA });
-</script>
+Ejercicios.iniciar({ curso: "fundamentos", data: DATA, codigo: true });
+  </script>
+  <!-- La cuenta va al final: si tarda en cargar, el curso ya funciona -->
+  <script src="https://unpkg.com/@supabase/supabase-js@2.47.10/dist/umd/supabase.js" defer></script>
+  <script src="js/auth.js?v=2" defer></script>
 </body>
 </html>

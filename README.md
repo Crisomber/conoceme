@@ -1,26 +1,60 @@
 # Conóceme · Crisomber
 
-Sitio de páginas educativas para aprender programación: https://crisomber.github.io/conoceme/
+Página personal y cursos gratis de programación e inglés, en español: https://crisomber.github.io/conoceme/
 
-- `css/global.css` y `js/global.js` — lo compartido por todas las páginas: el header del sitio y la opción `data-ocultar-al-bajar` (el header se oculta al bajar y reaparece al subir). Cada página nueva debe cargar ambos archivos.
-- `js/tema.js` — tema claro/oscuro (se carga en el `<head>`). Con `data-boton-tema` en el header añade el interruptor sol/luna; la elección se recuerda entre páginas.
-- `index.html` — página de inicio (sobre mí y catálogo de cursos). Estilos en `css/inicio.css`, tarjetas en `js/inicio.js`.
-- `base-de-datos.html` — curso interactivo de bases de datos y SQL en una sola página: conceptos, comandos esenciales, errores y excepciones comunes, preguntas por capítulo, 24 ejercicios con corrección automática, laboratorio SQLite en el navegador (sql.js) y examen final.
-- `wstg.html` + `wstg/` — traducción al español del [OWASP Web Security Testing Guide](https://github.com/OWASP/wstg) (CC BY-SA 4.0). `wstg/` contiene fragmentos HTML generados desde el Markdown traducido, las imágenes originales e `indice.json`; no se editan a mano.
-- `ingles.html` — curso de gramática inglesa en una sola página, por pestañas (unidad 2: singular y plural, adjetivos, imperativos y let's), con explicaciones en español y 60 ejercicios con corrección automática.
-- `fundamentos.html` — curso de fundamentos de programación por pestañas (variables y tipos, condicionales, bucles y funciones), con explicaciones en español y 60 ejercicios con corrección automática.
-- `html-css.html` — curso de HTML y CSS por pestañas (estructura HTML, CSS y el modelo de caja, responsive y flexbox), con explicaciones en español y 60 ejercicios con corrección automática.
-- `javascript.html` — curso de JavaScript por pestañas (variables y funciones, el DOM, eventos), con explicaciones en español y 60 ejercicios con corrección automática.
-- `git-github.html` — curso de Git y GitHub por pestañas (control de versiones, comandos esenciales, GitHub y colaborar), con explicaciones en español y 60 ejercicios con corrección automática.
+Es una página estática: HTML, CSS y JavaScript sin librerías ni pasos de compilación. Se publica con GitHub Pages desde la rama `main`.
 
-Todas las páginas de curso por pestañas (`ingles.html`, `fundamentos.html`, `html-css.html`, `javascript.html`, `git-github.html`) comparten la misma arquitectura: variables CSS en `:root` (con su variante de tema oscuro), el mismo motor de ejercicios compartido en `js/ejercicios.js` (tipos "f" de completar y "c" de opción múltiple) y una clave de `localStorage` propia por página para recordar la última pestaña vista.
+## Páginas
 
-## Cuenta y progreso (Supabase)
+| Archivo | Qué es |
+|---|---|
+| `index.html` | Inicio: portada con el personaje, videos, cursos, sobre mí y contacto |
+| `base-de-datos.html` | Bases de datos y SQL: 10 capítulos, 40 preguntas, 24 ejercicios que se ejecutan de verdad, laboratorio, examen y chuleta |
+| `ingles.html`, `fundamentos.html`, `html-css.html`, `javascript.html`, `git-github.html` | Un curso por página, en tres partes, con 60 ejercicios |
+| `404.html` | Lo que se ve cuando un enlace no existe. Si la página cambia de dirección, hay que cambiar su `<base>` |
 
-- `js/auth.js` — cliente de [Supabase](https://supabase.com) (Auth + Postgres). Con `data-boton-cuenta` en el header añade el botón de "Iniciar sesión" / correo del usuario, con su modal de registro e inicio de sesión (correo + contraseña). Expone `window.Cuenta` con `usuario()`, `alCambiar(cb)`, `guardarProgreso(curso, clave, valor)`, `cargarProgreso(curso)` y `borrarProgreso(curso, prefijoClave)`.
-- Base de datos: una sola tabla `progreso` (`user_id, curso, clave, valor jsonb`) con Row Level Security — cada quien solo puede leer o escribir sus propias filas. `curso` identifica la página (`ingles`, `fundamentos`, `html-css`, `javascript`, `git-github`, `base-de-datos`, `wstg`) y `clave` el detalle dentro de ella.
-- `js/ejercicios.js` guarda cada respuesta individual (`clave = "<pestaña>:<índice>"`) y, si el usuario inició sesión, restaura exactamente dónde quedó al volver a abrir la página (respuestas, correcto/incorrecto y puntuación). El botón "Reiniciar" también borra el progreso guardado de esa pestaña.
-- `base-de-datos.html` y `wstg.html` ya guardaban su progreso solo en `localStorage` (barra de retos y "última página leída"); ahora también lo sincronizan con Supabase bajo una sola clave (`"estado"` / `"ultima"`) cuando hay sesión iniciada, así que el progreso sigue a la cuenta entre dispositivos.
-- Sin iniciar sesión, todo funciona igual que antes (solo `localStorage`, nada se pierde ni se bloquea): la cuenta es opcional.
+## Archivos compartidos
 
-Abre `index.html` en cualquier navegador o visita la versión publicada en GitHub Pages.
+| Archivo | Qué hace |
+|---|---|
+| `css/marca.css` | Colores, letra, rayos, botones, globos y animaciones. Va siempre primero |
+| `css/global.css` | Header, menú del teléfono, interruptor de tema y cuenta |
+| `css/inicio.css` · `css/curso.css` · `css/base-de-datos.css` | Estilos de cada tipo de página |
+| `js/tema.js` | Tema claro u oscuro. Se carga en el `<head>` |
+| `js/global.js` | Header que se esconde al bajar, menú, entradas al hacer scroll, personita y botón «Pausar animaciones» |
+| `js/vivo.js` | El personaje de la portada: saluda, parpadea y sigue el cursor o el dedo |
+| `js/inicio.js` | Filtros y vista rápida de los videos, avance en las tarjetas y personaje en 3D |
+| `js/personita.js` | La personita que se asoma. Se descarga solo cuando hace falta |
+| `js/ejercicios.js` | Los ejercicios de uno en uno, las partes del curso y el avance |
+| `js/base-de-datos.js` | Laboratorio SQL, examen, recorrido de una consulta y chuleta |
+| `js/auth.js` | Cuenta y avance en la nube |
+
+Al cambiar un archivo de `css/` o `js/`, sube también su número (`?v=2`) en las páginas que lo usan, para que nadie se quede con la copia anterior.
+
+## Tareas frecuentes
+
+- **Añadir un video:** en `index.html`, copia un `<li class="video">` y cambia el enlace, el título, el tema (Historias, Duelos, Explicaciones o Comunidad) y la duración. Sus imágenes van en `img/videos/`: `nombre-320.webp`, `nombre-560.webp` y tres capturas, `nombre-c1.webp` a `nombre-c3.webp`.
+- **Añadir un curso:** copia una de las cinco páginas de curso, cambia los textos y su `DATA`, y añade su tarjeta en `index.html`.
+- **Escribir un ejercicio:** en el `DATA` de la página. `{t: "c", q, o: [opciones], a: 0, e}` es de elegir y `{t: "f", q: "Un ___ en la frase", h: "pista", a: ["respuesta", "otra válida"], e}` es de escribir. `e` es la explicación. Las opciones se mezclan solas.
+
+No cambies el orden de los ejercicios ni borres uno del medio: el avance guardado de cada persona se reconoce por su posición. Los nuevos van al final.
+
+## Animaciones
+
+Todo se queda quieto si el sistema de la persona pide menos movimiento o si usa «Pausar animaciones», al pie de la página. Lo que se anime tiene que respetar `data-quieto` en `<html>`.
+
+## Cuenta y avance (Supabase)
+
+Sin cuenta, todo funciona y el avance se guarda en el navegador. Con cuenta, además se guarda en [Supabase](https://supabase.com) y sigue a la persona en otros dispositivos.
+
+- `js/auth.js` añade el botón de la cuenta en los headers con `data-boton-cuenta` y ofrece `window.Cuenta`: `usuario()`, `alCambiar(cb)`, `guardarProgreso(curso, clave, valor)`, `cargarProgreso(curso)` y `borrarProgreso(curso, prefijoClave)`.
+- Hay una sola tabla, `progreso` (`user_id, curso, clave, valor jsonb`), con Row Level Security: cada quien solo lee y escribe lo suyo.
+- `curso` es el nombre de la página sin `.html`. En los cursos por partes, cada respuesta es una fila con clave `<parte>:<índice>`. En Bases de datos hay una sola fila, con clave `estado`.
+- En el navegador se usan las claves `<curso>-avance` y `bd-desde-cero-v1`. Lo que no se pudo subir queda marcado y se vuelve a intentar.
+
+## Créditos
+
+- Tux: Larry Ewing y The GIMP. Logo de Git: Jason Long, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), modificado. Estos créditos son obligatorios y están al pie de la página.
+- Letras Archivo y JetBrains Mono, con licencia SIL OFL 1.1 (`fuentes/`). Están recortadas a letras latinas y a los grosores que se usan.
+- El laboratorio usa [sql.js](https://sql.js.org) (SQLite en el navegador).
+- Personaje, íconos, portadas y videos: Crisomber.
