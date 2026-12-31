@@ -22,8 +22,8 @@
 
 .linea { display: block; }
 .linea > span { display: inline-block; }
-.linea--chica { font-size: clamp(1.25rem, 6.05vw, 2.375rem); --grosor: .29em; color: var(--blanco); }
-.linea--grande { font-size: clamp(2.6rem, 14.4vw, 4.9rem); margin-top: .14em; color: var(--amarillo); }
+.linea--chica { font-size: min(6.05vw, 2.375rem); --grosor: .29em; color: var(--blanco); }
+.linea--grande { font-size: min(14.4vw, 4.9rem); margin-top: .14em; color: var(--amarillo); }
 
 .portada-lead { font-size: clamp(1.0625rem, 4.6vw, 1.3125rem); font-weight: 600; line-height: 1.4; max-width: 34em; text-wrap: pretty; }
 .portada-botones { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -99,7 +99,7 @@
 .videos { background: var(--tinta); color: var(--blanco); padding-block: clamp(48px, 7vw, 84px) 0; border-top: 4px solid var(--tinta); overflow: clip; }
 .videos :focus-visible { outline-color: var(--amarillo); }
 .videos-cabeza { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px 40px; }
-.videos h2, .cursos h2 { font-size: clamp(1.5rem, 7.95vw, 3.625rem); line-height: 1.02; }
+.videos h2, .cursos h2 { font-size: min(7.95vw, 3.625rem); line-height: 1.02; }
 
 .filtros { display: flex; gap: 8px; max-width: 100%; }
 .filtros button {
@@ -179,7 +179,7 @@
 .cursos h2 span { display: none; }
 @media (max-width: 599.98px) { .cursos-texto { width: 200px; flex: 1 1 200px; } }
 @media (min-width: 600px) {
-  .cursos h2 { font-size: clamp(1.6rem, 4.55vw, 3.625rem); }
+  .cursos h2 { font-size: min(4.55vw, 3.625rem); }
   .cursos h2 span { display: block; }
   .cursos-personaje { width: clamp(190px, 24.4vw, 330px); margin-right: 0; }
 }
@@ -220,7 +220,7 @@
 /* ---------- 4. Sobre mí ---------- */
 .sobre { background: var(--morado); color: var(--blanco); padding-block: clamp(50px, 7vw, 88px); border-top: 4px solid var(--tinta); overflow: clip; }
 .sobre :focus-visible { outline-color: var(--amarillo); }
-.sobre h2, .contacto h2 { font-size: clamp(1.5rem, 7.95vw, 3.625rem); --grosor: .22em; }
+.sobre h2, .contacto h2 { font-size: min(7.95vw, 3.625rem); --grosor: .22em; }
 .sobre h2 { --grosor: .25em; }
 @media (min-width: 900px) { .sobre h2, .contacto h2 { --grosor: .205em; } }
 

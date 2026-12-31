@@ -116,6 +116,8 @@ a { color: var(--enlace); -webkit-tap-highlight-color: transparent; }
 
 /* ---------- Titulares ---------- */
 .titular { font-stretch: 125%; font-weight: 900; text-transform: uppercase; word-spacing: .12em; line-height: 1.04; text-wrap: balance; overflow-wrap: normal; }
+/* Lo que ya se mide con el ancho de la pantalla no crece con la letra del teléfono: se saldría */
+.titular, .brand, .enlace-directo, .portada-globo { -webkit-text-size-adjust: none; text-size-adjust: none; }
 
 /* Contorno grueso, como en las portadas. El grosor va en em: crece con la letra */
 .contorno {

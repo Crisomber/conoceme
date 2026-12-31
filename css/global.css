@@ -18,13 +18,13 @@
    del menú; en computadora se ven en la misma línea. */
 .site-header {
   position: sticky; top: 0; z-index: 40; background: var(--tinta); color: var(--blanco);
-  padding-top: env(safe-area-inset-top, 0px);
+  padding-top: env(safe-area-inset-top, 0px); container: cabecera / inline-size;
 }
 .site-header :focus-visible { outline-color: var(--amarillo); }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 72px; }
 
 .brand {
-  color: var(--blanco); text-decoration: none; font-stretch: 125%; font-weight: 900; font-size: 1.375rem; line-height: 1;
+  color: var(--blanco); text-decoration: none; font-stretch: 125%; font-weight: 900; font-size: min(1.375rem, 7.6vw); line-height: 1;
   display: inline-flex; align-items: center; min-height: 48px;
 }
 .enlace-directo { color: var(--blanco); font-weight: 700; font-size: 1rem; text-decoration: none; line-height: 48px; white-space: nowrap; margin-left: auto; }
@@ -90,7 +90,9 @@
   .nav-list a { min-height: 48px; border: 0; font-size: 1rem; }
 }
 @keyframes menu-entra { from { opacity: 0; translate: -26px 0; } }
-@media (max-width: 385px) { .enlace-directo .sobra { display: none; } .enlace-directo { text-transform: capitalize; } }
+/* En rem, para que también responda a quien usa la letra más grande */
+@container cabecera (max-width: 24.1rem) { .enlace-directo .sobra { display: none; } .enlace-directo { text-transform: capitalize; } }
+@container cabecera (max-width: 19rem) { .enlace-directo { display: none; } }
 
 /* ---------- Opción: interruptor sol/luna ----------
    Lo crea js/tema.js en los headers con data-boton-tema.

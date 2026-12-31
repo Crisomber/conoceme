@@ -12,11 +12,11 @@
 }
 .curso-portada .wrap { position: relative; padding-block: 30px 26px; }
 .curso-titulo { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 16px; }
-.curso-titulo h1 { font-size: clamp(1.5rem, calc((100vw - 2 * var(--lado)) / var(--largo)), 3.125rem); color: var(--amarillo); }
+.curso-titulo h1 { font-size: min(calc((100vw - 2 * var(--lado)) / var(--largo)), 3.125rem); color: var(--amarillo); }
 .curso-titulo h1 > span { display: block; }
 .curso-titulo .grande > span { display: inline-block; animation: estampa .5s var(--rebote) .1s backwards; }
 .curso-titulo .grande > span:nth-of-type(2) { animation-delay: .2s; }
-.curso-titulo .chica { font-size: clamp(1.25rem, 6vw, 1.625rem); color: var(--blanco); --grosor: .29em; margin-top: .3em; animation: estampa .5s var(--rebote) .28s backwards; }
+.curso-titulo .chica { font-size: min(6.1vw, 1.625rem); color: var(--blanco); --grosor: .29em; margin-top: .3em; animation: estampa .5s var(--rebote) .28s backwards; }
 @keyframes estampa { from { opacity: 0; scale: 1.6; rotate: -4deg; } 30% { opacity: 1; } }
 .curso-titulo p { font-size: 1.125rem; font-weight: 600; line-height: 1.35; max-width: 27em; text-wrap: pretty; animation: entra-sube .6s var(--sale) .35s backwards; }
 .curso-imagen {
@@ -91,8 +91,8 @@
 .parte.cambia .leccion { animation: entra-sube .5s var(--sale); }
 .leccion { padding: 40px var(--lado) 168px; display: flex; flex-direction: column; gap: 18px; font-size: 1.125rem; line-height: 1.55; }
 .leccion > * { min-width: 0; }
-.leccion h2, .practica h2 { font-size: clamp(1.5rem, 7.95vw, 1.9375rem); line-height: 1.05; }
-.leccion h2.titular--largo { font-size: clamp(1.35rem, 7.1vw, 1.9375rem); } /* para palabras de más de 12 letras */
+.leccion h2, .practica h2 { font-size: min(7.95vw, 1.9375rem); line-height: 1.05; }
+.leccion h2.titular--largo { font-size: min(7.1vw, 1.9375rem); } /* para palabras de más de 12 letras */
 .leccion h2:focus { outline: none; }
 .entrada { font-size: 1.1875rem; font-weight: 600; line-height: 1.4; color: var(--texto-2); text-wrap: pretty; }
 .leccion h3 { margin-top: 18px; font-size: 1.4375rem; font-weight: 800; line-height: 1.2; text-wrap: balance; }
@@ -129,6 +129,7 @@ body[data-codigo] .en, body[data-codigo] .no { font-family: var(--letra-codigo);
 .consejo code, .consejo .en { background: var(--papel); }
 
 /* Tablas: renglones con raya gruesa. Con tres columnas o más, en el teléfono se apilan */
+.tabla-caja { overflow-x: auto; } /* solo se desplaza si la letra es muy grande */
 .tabla { width: 100%; border-collapse: collapse; text-align: left; border-bottom: 3px solid var(--raya); }
 .tabla th, .tabla td { padding: 13px 14px 13px 0; border-top: 3px solid var(--raya); vertical-align: top; overflow-wrap: break-word; }
 .tabla td:last-child { padding-right: 0; }
@@ -273,7 +274,7 @@ body[data-codigo] .en, body[data-codigo] .no { font-family: var(--letra-codigo);
 @media (hover: hover) { .ej-pie button:hover { text-decoration-color: var(--amarillo); } }
 
 .ej-resumen { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px 0 8px; text-align: center; }
-.ej-puntos { font-size: clamp(2.6rem, 13vw, 4rem); line-height: 1; animation: estampa .6s var(--rebote) .1s backwards; }
+.ej-puntos { font-size: min(13vw, 4rem); line-height: 1; animation: estampa .6s var(--rebote) .1s backwards; }
 .ej-puntos:focus { outline: none; }
 .ej-mensaje { font-size: 1.25rem; font-weight: 800; text-wrap: balance; }
 .ej-acciones { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 12px; }
@@ -286,7 +287,7 @@ body[data-codigo] .en, body[data-codigo] .no { font-family: var(--letra-codigo);
 .cierre :focus-visible { outline-color: var(--tinta); }
 .cierre .wrap { padding-top: 46px; }
 .cierre-texto { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
-.cierre h2 { font-size: clamp(1.7rem, 8.7vw, 2.125rem); color: var(--blanco); --grosor: .26em; }
+.cierre h2 { font-size: min(8.7vw, 2.125rem); color: var(--blanco); --grosor: .26em; }
 .cierre-texto p { font-size: 1.125rem; font-weight: 600; }
 .cierre .btn { box-shadow: 0 5px 0 rgba(18, 19, 26, .35); }
 .cierre img { width: min(330px, 84vw); margin: 28px auto 0; }

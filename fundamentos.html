@@ -91,33 +91,33 @@
 
         <h3>Declarar y asignar</h3>
 
-        <table class="tabla">
+        <div class="tabla-caja"><table class="tabla">
           <thead><tr><th scope="col">Palabra clave</th><th scope="col">¿Para qué sirve?</th></tr></thead>
           <tbody>
             <tr><th scope="row"><span class="en">let</span></th><td>Variable que sí va a cambiar de valor</td></tr>
             <tr><th scope="row"><span class="en">const</span></th><td>Variable que NO va a cambiar (constante)</td></tr>
             <tr><th scope="row"><span class="en">var</span></th><td>Forma antigua de declarar; hoy se evita</td></tr>
           </tbody>
-        </table>
+        </table></div>
 
         <p>Declarar y asignar en un solo paso: <span class="en">let edad = 25;</span></p>
 
         <h3>Tipos de datos básicos</h3>
 
-        <table class="tabla">
+        <div class="tabla-caja"><table class="tabla">
           <thead><tr><th scope="col">Tipo</th><th scope="col">Ejemplo</th></tr></thead>
           <tbody>
             <tr><th scope="row">Texto (string)</th><td><span class="en">"Hola mundo"</span></td></tr>
             <tr><th scope="row">Número (number)</th><td><span class="en">25</span></td></tr>
             <tr><th scope="row">Booleano (boolean)</th><td><span class="en">true</span> / <span class="en">false</span></td></tr>
           </tbody>
-        </table>
+        </table></div>
 
         <p>El texto siempre va entre comillas, aunque parezca un número: <span class="en">"25"</span> es texto, no número.</p>
 
         <h3>Operadores aritméticos</h3>
 
-        <table class="tabla">
+        <div class="tabla-caja"><table class="tabla">
           <thead><tr><th scope="col">Operador</th><th scope="col">Nombre</th><th scope="col">Ejemplo</th></tr></thead>
           <tbody>
             <tr><th scope="row"><span class="en">+</span></th><td>Suma</td><td>5 + 3 → 8</td></tr>
@@ -126,7 +126,7 @@
             <tr><th scope="row"><span class="en">/</span></th><td>División</td><td>6 / 3 → 2</td></tr>
             <tr><th scope="row"><span class="en">%</span></th><td>Módulo (resto)</td><td>7 % 2 → 1</td></tr>
           </tbody>
-        </table>
+        </table></div>
 
         <div class="consejo">
           <span class="consejo-cara" data-entra="salta"><img src="img/personaje/cara.webp" width="168" height="168" alt="" loading="lazy"></span>
@@ -153,13 +153,13 @@
 
         <p><span class="en">if (condición) { ... } else { ... }</span> ejecuta un bloque u otro según si la condición es verdadera o falsa.</p>
 
-        <table class="tabla">
+        <div class="tabla-caja"><table class="tabla">
           <thead><tr><th scope="col">Tipo</th><th scope="col">Forma</th></tr></thead>
           <tbody>
             <tr><th scope="row">Si se cumple</th><td><span class="en">if (edad &gt;= 18) { ... }</span></td></tr>
             <tr><th scope="row">Si NO se cumple</th><td><span class="en">else { ... }</span></td></tr>
           </tbody>
-        </table>
+        </table></div>
 
         <p>Los paréntesis <span class="en">( )</span> son obligatorios para la condición, y las llaves <span class="en">{ }</span> para el bloque de código: <span class="no">if x &gt; 5 then</span></p>
 
@@ -171,7 +171,7 @@
 
         <h3>Operadores de comparación</h3>
 
-        <table class="tabla">
+        <div class="tabla-caja"><table class="tabla">
           <thead><tr><th scope="col">Operador</th><th scope="col">Significado</th></tr></thead>
           <tbody>
             <tr><th scope="row"><span class="en">==</span></th><td>Igual a</td></tr>
@@ -181,7 +181,7 @@
             <tr><th scope="row"><span class="en">&gt;=</span></th><td>Mayor o igual que</td></tr>
             <tr><th scope="row"><span class="en">&lt;=</span></th><td>Menor o igual que</td></tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h3>Operadores lógicos</h3>
 
@@ -219,25 +219,25 @@
 
         <p><span class="en">for (let i = 0; i &lt; 5; i++) { ... }</span> repite el código mientras la condición sea verdadera, cambiando un contador en cada vuelta.</p>
 
-        <table class="tabla">
+        <div class="tabla-caja"><table class="tabla">
           <thead><tr><th scope="col">Parte</th><th scope="col">Qué hace</th></tr></thead>
           <tbody>
             <tr><th scope="row"><span class="en">let i = 0</span></th><td>Valor inicial del contador</td></tr>
             <tr><th scope="row"><span class="en">i &lt; 5</span></th><td>Condición de parada: sigue mientras sea verdadera</td></tr>
             <tr><th scope="row"><span class="en">i++</span></th><td>Qué cambia en cada vuelta (suma 1)</td></tr>
           </tbody>
-        </table>
+        </table></div>
 
         <h3>Bucle while</h3>
 
         <p><span class="en">while (condición) { ... }</span> repite el código mientras la condición sea verdadera, sin un contador fijo de antemano.</p>
 
-        <table class="tabla">
+        <div class="tabla-caja"><table class="tabla">
           <thead><tr><th scope="col">for</th><th scope="col">while</th></tr></thead>
           <tbody>
             <tr><th scope="row">Sabes de antemano cuántas vueltas das</th><td>Solo sabes cuándo parar</td></tr>
           </tbody>
-        </table>
+        </table></div>
 
         <div class="consejo">
           <span class="consejo-cara" data-entra="salta"><img src="img/personaje/cara.webp" width="168" height="168" alt="" loading="lazy"></span>
@@ -250,14 +250,14 @@
 
         <h3>Parámetros y return</h3>
 
-        <table class="tabla">
+        <div class="tabla-caja"><table class="tabla">
           <thead><tr><th scope="col">Término</th><th scope="col">Qué es</th></tr></thead>
           <tbody>
             <tr><th scope="row">Parámetro</th><td>El nombre que recibe la función (<span class="en">nombre</span> en el ejemplo de arriba)</td></tr>
             <tr><th scope="row">Argumento</th><td>El valor real que le pasas al llamarla: <span class="en">saludar("Ana")</span></td></tr>
             <tr><th scope="row"><span class="en">return</span></th><td>Lo que la función entrega como resultado</td></tr>
           </tbody>
-        </table>
+        </table></div>
 
         <p>Sin <span class="en">return</span>, una función no entrega nada: <span class="en">function doble(n) { return n * 2; }</span> <span class="no">function doble(n) { n * 2; }</span></p>
         </div>
